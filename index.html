@@ -8,7 +8,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
     body { overflow: hidden; height: 100vh; width: 100vw; user-select: none; }
 
-    /* Desktop & Wallpapers */
     #desktop {
       width: 100%;
       height: calc(100vh - 46px);
@@ -37,10 +36,9 @@
     .icon span { font-size: 34px; display: block; }
     .icon p { font-size: 12px; margin-top: 6px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
 
-    /* Παράθυρα (Glassmorphism & Resize) */
     .window {
       position: absolute;
-      background: rgba(245, 240, 248, 0.92);
+      background: rgba(245, 240, 248, 0.94);
       backdrop-filter: blur(15px);
       border-radius: 12px;
       box-shadow: 0 15px 35px rgba(0,0,0,0.45);
@@ -94,10 +92,8 @@
       overflow: hidden;
     }
 
-    /* Σημειώσεις */
     #notepad { width: 100%; height: 100%; border: none; resize: none; padding: 15px; outline: none; font-size: 15px; background: transparent; user-select: text; }
 
-    /* PLUM Browser */
     .browser-bar {
       display: flex;
       gap: 6px;
@@ -121,7 +117,6 @@
       cursor: pointer;
     }
 
-    /* Αριθμομηχανή */
     .calc-display {
       width: 100%;
       padding: 15px;
@@ -151,7 +146,6 @@
     .calc-grid .op { background: #7a206f; color: white; }
     .calc-grid .op:hover { background: #5c1a54; }
 
-    /* Ρυθμίσεις */
     .settings-box { padding: 20px; overflow-y: auto; }
     .settings-box h3 { margin-bottom: 12px; color: #4a1243; }
     .wallpapers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
@@ -166,13 +160,12 @@
     }
     .wp-btn:hover { border-color: #7a206f; }
 
-    /* Start Menu */
     #start-menu {
       position: absolute;
       bottom: 52px;
       left: 10px;
-      width: 300px;
-      background: rgba(30, 22, 40, 0.92);
+      width: 280px;
+      background: rgba(30, 22, 40, 0.95);
       backdrop-filter: blur(20px);
       border-radius: 12px;
       border: 1px solid rgba(255,255,255,0.15);
@@ -180,26 +173,26 @@
       padding: 15px;
       display: none;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.6);
       z-index: 9999;
     }
-    #start-menu h4 { padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.15); color: #e0aaff; }
+    #start-menu h4 { padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.15); color: #e0aaff; margin-bottom: 4px; }
     .start-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 10px;
+      padding: 9px;
       border-radius: 8px;
       cursor: pointer;
       transition: 0.2s;
+      font-size: 14px;
     }
     .start-item:hover { background: rgba(255,255,255,0.15); }
 
-    /* Taskbar */
     #taskbar {
       height: 46px;
-      background: rgba(20, 15, 28, 0.9);
+      background: rgba(20, 15, 28, 0.92);
       backdrop-filter: blur(15px);
       color: white;
       display: flex;
@@ -230,12 +223,11 @@
       font-size: 13px;
     }
     .task-tab:hover { background: rgba(255,255,255,0.25); }
-    #clock { font-size: 13px; text-align: right; }
+    #clock { font-size: 12px; text-align: right; line-height: 1.3; }
   </style>
 </head>
 <body>
 
-  <!-- Desktop Icons -->
   <div id="desktop" onclick="closeStartMenu()">
     <div class="icon" onclick="openApp('win-plum', '🤖 PLUM AI')">
       <span>🤖</span><p>PLUM AI</p>
@@ -254,7 +246,7 @@
     </div>
   </div>
 
-  <!-- Παράθυρο 1: PLUM AI -->
+  <!-- 1. PLUM AI -->
   <div id="win-plum" class="window" style="top: 25px; left: 110px; width: 720px; height: 560px;">
     <div class="title-bar" onmousedown="dragWindow(event, 'win-plum')">
       <span>🤖 PLUM AI</span>
@@ -269,7 +261,7 @@
     </div>
   </div>
 
-  <!-- Παράθυρο 2: PLUM Browser -->
+  <!-- 2. Browser -->
   <div id="win-browser" class="window" style="top: 50px; left: 160px; width: 760px; height: 520px; display: none;">
     <div class="title-bar" onmousedown="dragWindow(event, 'win-browser')">
       <span>🌐 PLUM Browser</span>
@@ -288,10 +280,10 @@
     </div>
   </div>
 
-  <!-- Παράθυρο 3: Σημειώσεις (με Auto-Save) -->
+  <!-- 3. Σημειώσεις -->
   <div id="win-notes" class="window" style="top: 80px; left: 220px; width: 420px; height: 400px; display: none;">
     <div class="title-bar" onmousedown="dragWindow(event, 'win-notes')">
-      <span>📝 Σημειώσεις (Αυτόματη Αποθήκευση)</span>
+      <span>📝 Σημειώσεις</span>
       <div class="win-controls">
         <button onclick="minApp('win-notes')">—</button>
         <button onclick="maxApp('win-notes')">⬜</button>
@@ -303,8 +295,8 @@
     </div>
   </div>
 
-  <!-- Παράθυρο 4: Αριθμομηχανή -->
-  <div id="win-calc" class="window" style="top: 90px; left: 300px; width: 300px; height: 400px; display: none;">
+  <!-- 4. Αριθμομηχανή -->
+  <div id="win-calc" class="window" style="top: 90px; left: 300px; width: 290px; height: 390px; display: none;">
     <div class="title-bar" onmousedown="dragWindow(event, 'win-calc')">
       <span>🧮 Αριθμομηχανή</span>
       <div class="win-controls">
@@ -316,3 +308,7 @@
       <input type="text" id="calc-disp" class="calc-display" readonly value="0">
       <div class="calc-grid">
         <button onclick="calcClear()" class="op">C</button>
+        <button onclick="calcAdd('/')" class="op">÷</button>
+        <button onclick="calcAdd('*')" class="op">×</button>
+        <button onclick="calcBack()" class="op">⌫</button>
+        <button onclick="calcAdd('7')">7</button>
