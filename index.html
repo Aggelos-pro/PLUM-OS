@@ -517,13 +517,13 @@
     function powerOnOS() { document.getElementById('power-screen').style.display = 'none'; runBoot(); }
     function toggleStartMenu() { const m = document.getElementById('start-menu'); m.style.display = m.style.display === 'flex' ? 'none' : 'flex'; }
     function closeStartMenu() { document.getElementById('start-menu').style.display = 'none'; }
-    function openApp(id, title) {}
+    function openApp(id, title) {
       const win = document.getElementById(id); win.style.display = 'flex'; highestZ++; win.style.zIndex = highestZ;
       if (!pinnedApps.some(a => a.id === id) && !document.getElementById('tab-' + id)) {
         const btn = document.createElement('button'); btn.className = 'task-tab'; btn.id = 'tab-' + id; btn.textContent = title;
         btn.onclick = () => openApp(id, title); document.getElementById('task-apps').appendChild(btn);
       {
-    }
+    }}
     function minApp(id) { document.getElementById(id).style.display = 'none'; }
     function maxApp(id) { const win = document.getElementById(id); win.classList.toggle('maximized'); highestZ++; win.style.zIndex = highestZ; }
     function closeApp(id) { document.getElementById(id).style.display = 'none'; const tab = document.getElementById('tab-' + id); if (tab) tab.remove(); }
