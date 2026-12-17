@@ -257,7 +257,6 @@
       </div>
     </div>
   </div>
-
   <div id="start-menu">
     <h4 style="color:#e0aaff; padding-bottom:6px; border-bottom:1px solid #444;">🟣 PLUM OS 5.0</h4>
     <div class="start-item" data-app="win-pc" data-title="🖥️ Αυτός ο Υπολογιστής" onclick="openApp('win-pc', '🖥️ Αυτός ο Υπολογιστής'); closeStartMenu();">🖥️ Αυτός ο Υπολογιστής</div>
@@ -267,7 +266,24 @@
     <div class="start-item" data-app="win-media" data-title="🎬 Πολυμέσα" onclick="openApp('win-media', '🎬 Πολυμέσα'); closeStartMenu();">🎬 Πολυμέσα</div>
     <div class="start-item" data-app="win-term" data-title="⬛ Terminal" onclick="openApp('win-term', '⬛ Terminal'); closeStartMenu();">⬛ Terminal</div>
     <div class="start-item" data-app="win-notes" data-title="📝 Σημειώσεις" onclick="openApp('win-notes', '📝 Σημειώσεις'); closeStartMenu();">📝 Σημειώσεις</div>
-    <script>
+    <div class="start-item" data-app="win-calc" data-title="🧮 Αριθμομηχανή" onclick="openApp('win-calc', '🧮 Αριθμομηχανή'); closeStartMenu();">🧮 Αριθμομηχανή</div>
+    <div class="start-item" data-app="win-settings" data-title="⚙️ Ρυθμίσεις" onclick="openApp('win-settings', '⚙️ Ρυθμίσεις'); closeStartMenu();">⚙️ Ρυθμίσεις</div>
+    <div class="power-row">
+      <button class="power-btn" onclick="restartOS()">🔄 Επανεκκίνηση</button>
+      <button class="power-btn off" onclick="shutdownOS()">⏻ Τερματισμός</button>
+    </div>
+  </div>
+
+  <div id="taskbar">
+    <div class="task-left">
+      <button id="start-btn" onclick="toggleStartMenu()" title="Έναρξη PLUM OS">P</button>
+      <div id="pinned-apps"></div>
+      <div class="task-divider"></div>
+      <div id="task-apps"></div>
+    </div>
+    <div id="clock">00:00</div>
+  </div>
+  <script>
     let highestZ = 20;
     let pinnedApps = JSON.parse(localStorage.getItem('plum_pins')) || [
       { id: 'win-plum', title: '🤖 PLUM AI' },
@@ -311,7 +327,6 @@
       e.preventDefault();
       const menu = document.getElementById('ctx-menu');
       menu.innerHTML = '';
-
       const pinEl = e.target.closest('.pinned-btn');
       const appEl = e.target.closest('[data-app]');
       const winEl = e.target.closest('.window');
@@ -434,7 +449,7 @@
     function calcClear() { document.getElementById('calc-disp').value = '0'; }
     function calcBack() { const d = document.getElementById('calc-disp'); d.value = d.value.length > 1 ? d.value.slice(0, -1) : '0'; }
     function calcEval() { try { document.getElementById('calc-disp').value = eval(document.getElementById('calc-disp').value); } catch { document.getElementById('calc-disp').value = 'Σφάλμα'; } }
-function setWallpaper(bg) { document.getElementById('desktop').style.background = bg; localStorage.setItem('plum_wp', bg); }
+    function setWallpaper(bg) { document.getElementById('desktop').style.background = bg; localStorage.setItem('plum_wp', bg); }
 function saveNotes() { localStorage.setItem('plum_notes', document.getElementById('notepad').value); }
 window.onload = () => {
 if (localStorage.getItem('plum_wp')) document.getElementById('desktop').style.background = localStorage.getItem('plum_wp');
