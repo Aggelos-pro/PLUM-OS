@@ -522,8 +522,7 @@
       if (!pinnedApps.some(a => a.id === id) && !document.getElementById('tab-' + id)) {
         const btn = document.createElement('button'); btn.className = 'task-tab'; btn.id = 'tab-' + id; btn.textContent = title;
         btn.onclick = () => openApp(id, title); document.getElementById('task-apps').appendChild(btn);
-      {
-    }}
+      }
     function minApp(id) {
       document.getElementById(id).style.display = 'none';
     }
@@ -554,8 +553,7 @@
       document.onmouseup = () => {
         document.removeEventListener('mousemove', onMouseMove);
         document.onmouseup = null;
-      };
-    }
+      }}
     function showExpTab(tab) {} ['pc', 'apps', 'docs', 'media'].forEach(t => document.getElementById('exp-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
     function showSetTab(tab) { ['update', 'pers', 'sys', 'about'].forEach(t => document.getElementById('set-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
     function setIconSize(sz) { document.querySelectorAll('#desktop .icon span').forEach(el => el.style.fontSize = sz); }
