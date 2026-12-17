@@ -2,7 +2,7 @@
 <html lang="el">
 <head>
   <meta charset="UTF-8">
-  <title>PLUM OS 5.0</title>
+  <title>PLUM OS 5.0 Pro</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
     body { overflow: hidden; height: 100vh; width: 100vw; user-select: none; background: #000; }
@@ -29,7 +29,7 @@
     .win-controls button { border: none; color: white; border-radius: 5px; width: 26px; height: 22px; cursor: pointer; background: rgba(255,255,255,0.2); }
     .win-controls .close-btn:hover { background: #e81123; }
     .window-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-    #notepad { width: 100%; height: 100%; border: none; resize: none; padding: 15px; outline: none; font-size: 15px; user-select: text; background: transparent; }
+     #notepad { width: 100%; height: 100%; border: none; resize: none; padding: 15px; outline: none; font-size: 15px; user-select: text; background: transparent; }
     .browser-bar { display: flex; gap: 6px; padding: 8px; background: #e9e1ee; border-bottom: 1px solid #ccc; }
     .browser-bar input { flex: 1; padding: 6px 10px; border-radius: 6px; border: 1px solid #bbb; }
     .browser-bar button { padding: 6px 12px; background: #7a206f; color: white; border: none; border-radius: 6px; cursor: pointer; }
@@ -45,7 +45,7 @@
     .drive-card { background: white; border: 1px solid #ddd; border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; }
     .bar-bg { height: 7px; background: #e0e0e0; border-radius: 4px; margin-top: 6px; overflow: hidden; width: 100%; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, #8e2de2, #7a206f); }
-    .folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 12px; margin-top: 10px; }
+    .folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; margin-top: 10px; }
     .folder-card { background: white; border: 1px solid #e2d8e8; border-radius: 10px; padding: 12px 8px; text-align: center; cursor: pointer; }
     .folder-card:hover { background: #f0e4f7; }
     .cp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
@@ -56,13 +56,16 @@
     .wallpapers { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 10px 0 18px; }
     .wp-btn { height: 50px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; color: white; font-size: 11px; font-weight: bold; }
     .set-row { background: white; padding: 12px; border-radius: 8px; border: 1px solid #e0d6e6; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .store-card { background: white; border: 1px solid #e0d6e6; border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .store-btn { padding: 7px 14px; background: #7a206f; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; }
+    .store-btn:disabled { background: #2a9d8f; cursor: default; }
     .media-bar { padding: 10px; background: #23192d; color: white; display: flex; align-items: center; gap: 10px; font-size: 13px; }
     #media-player { width: 100%; flex: 1; background: black; outline: none; }
     #term-out { flex: 1; background: #0d0d12; color: #38ef7d; font-family: monospace; padding: 12px; overflow-y: auto; font-size: 14px; user-select: text; white-space: pre-wrap; }
     .term-in-row { display: flex; background: #0d0d12; padding: 8px 12px; border-top: 1px solid #222; }
     .term-in-row span { color: #38ef7d; font-family: monospace; margin-right: 8px; }
     #term-input { flex: 1; background: transparent; border: none; color: white; font-family: monospace; outline: none; font-size: 14px; }
-    #start-menu { position: absolute; bottom: 54px; left: 10px; width: 290px; background: rgba(28, 20, 38, 0.96); backdrop-filter: blur(20px); border-radius: 12px; color: white; padding: 15px; display: none; flex-direction: column; gap: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); z-index: 9999; border: 1px solid rgba(255,255,255,0.15); }
+    #start-menu { position: absolute; bottom: 54px; left: 10px; width: 290px; max-height: 80vh; overflow-y: auto; background: rgba(28, 20, 38, 0.96); backdrop-filter: blur(20px); border-radius: 12px; color: white; padding: 15px; display: none; flex-direction: column; gap: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); z-index: 9999; border: 1px solid rgba(255,255,255,0.15); }
     .start-item { padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 10px; }
     .start-item:hover { background: rgba(255,255,255,0.15); }
     .power-row { display: flex; gap: 8px; border-top: 1px solid rgba(255,255,255,0.15); margin-top: 6px; padding-top: 8px; }
@@ -80,12 +83,13 @@
   </style>
 </head>
 <body oncontextmenu="handleRightClick(event)" onclick="hideCtxMenu()">
-  <div id="boot-screen"><div class="boot-logo">P</div><div class="spinner"></div><div id="boot-text">Εκκίνηση PLUM OS 5.0...</div></div>
+  <div id="boot-screen"><div class="boot-logo">P</div><div class="spinner"></div><div id="boot-text">Εκκίνηση PLUM OS...</div></div>
   <div id="power-screen"><div class="boot-logo" id="power-logo">P</div><div class="spinner" id="power-spin"></div><div id="power-text">Τερματισμός λειτουργίας...</div><button id="wake-btn" onclick="powerOnOS()">⏻</button></div>
   <div id="ctx-menu"></div>
 
   <div id="desktop" onclick="closeStartMenu()">
     <div class="icon" data-app="win-pc" data-title="🖥️ Αυτός ο Υπολογιστής" onclick="openApp('win-pc', '🖥️ Αυτός ο Υπολογιστής')"><span>🖥️</span><p>Αυτός ο Υπολογιστής</p></div>
+    <div class="icon" data-app="win-store" data-title="🏪 PLUM Store" onclick="openApp('win-store', '🏪 PLUM Store')"><span>🏪</span><p>PLUM Store</p></div>
     <div class="icon" data-app="win-cp" data-title="🎛️ Πίνακας Ελέγχου" onclick="openApp('win-cp', '🎛️ Πίνακας Ελέγχου')"><span>🎛️</span><p>Πίνακας Ελέγχου</p></div>
     <div class="icon" data-app="win-plum" data-title="🤖 PLUM AI" onclick="openApp('win-plum', '🤖 PLUM AI')"><span>🤖</span><p>PLUM AI</p></div>
     <div class="icon" data-app="win-browser" data-title="🌐 Browser" onclick="openApp('win-browser', '🌐 Browser')"><span>🌐</span><p>Browser</p></div>
@@ -104,23 +108,19 @@
     <div class="window-content split-layout">
       <div class="sidebar">
         <button class="side-btn" onclick="showExpTab('pc')">🖥️ Αυτός ο Υπολογιστής</button>
-        <button class="side-btn" onclick="showExpTab('downloads')">⬇️ Λήψεις (Downloads)</button>
+        <button class="side-btn" onclick="showExpTab('apps')">📦 Εγκατεστημένα</button>
         <button class="side-btn" onclick="showExpTab('docs')">📑 Έγγραφα</button>
         <button class="side-btn" onclick="showExpTab('media')">🎞️ Πολυμέσα</button>
       </div>
       <div class="main-area">
         <div id="exp-tab-pc">
           <h4>Συσκευές & Μονάδες Δίσκου (2)</h4><br>
-          <div class="drive-card"><span style="font-size:34px;">🗄️</span><div style="flex:1;"><strong>Τοπικός Δίσκος (C:) — PLUM OS 5.0</strong><p style="font-size:12px;color:#555;">85.5 GB ελεύθερα από 128 GB</p><div class="bar-bg"><div class="bar-fill" style="width:34%"></div></div></div></div>
+          <div class="drive-card"><span style="font-size:34px;">🗄️</span><div style="flex:1;"><strong class="os-ver-text">Τοπικός Δίσκος (C:) — PLUM OS 5.0 Pro</strong><p style="font-size:12px;color:#555;">85.5 GB ελεύθερα από 128 GB</p><div class="bar-bg"><div class="bar-fill" style="width:34%"></div></div></div></div>
           <div class="drive-card"><span style="font-size:34px;">🌐</span><div style="flex:1;"><strong>PLUM AI Cloud Storage (Z:)</strong><p style="font-size:12px;color:#555;">Συνδεδεμένο στο OpenRouter Cloud</p><div class="bar-bg"><div class="bar-fill" style="width:15%"></div></div></div></div>
         </div>
-        <div id="exp-tab-downloads" style="display:none;">
-          <h4>⬇️ Λήψεις (Web Apps & Αρχεία)</h4>
-          <p style="font-size:12px;color:#555;margin:6px 0 12px;">Τα .exe αποθηκεύονται στον φάκελο Λήψεις των Windows (ή του Linux ISO). Εδώ μπορείς να τρέξεις Web Games:</p>
-          <div class="folder-grid">
-            <div class="folder-card" onclick="openWebGame('https://minecraft.net', '⛏️ Minecraft Classic')"><span style="font-size:32px;">⛏️</span><p style="font-size:12px;margin-top:5px;">Minecraft Classic</p></div>
-            <div class="folder-card" onclick="openApp('win-media','🎬 Πολυμέσα')"><span style="font-size:32px;">📦</span><p style="font-size:12px;margin-top:5px;">Άνοιγμα Αρχείου</p></div>
-          </div>
+        <div id="exp-tab-apps" style="display:none;">
+          <h4>📦 Εγκατεστημένα Προγράμματα</h4>
+          <div class="folder-grid" id="installed-grid"></div>
         </div>
         <div id="exp-tab-docs" style="display:none;">
           <h4>📑 Έγγραφα</h4>
@@ -133,24 +133,42 @@
       </div>
     </div>
   </div>
+  <div id="win-store" class="window" data-title="🏪 PLUM Store" style="top: 40px; left: 140px; width: 620px; height: 460px; display: none;">
+    <div class="title-bar" onmousedown="dragWindow(event, 'win-store')">
+      <span>🏪 PLUM Store — Λήψη & Εγκατάσταση Προγραμμάτων</span>
+      <div class="win-controls"><button onclick="minApp('win-store')">—</button><button onclick="maxApp('win-store')">⬜</button><button class="close-btn" onclick="closeApp('win-store')">✖</button></div>
+    </div>
+    <div class="window-content main-area">
+      <h4 style="color:#4a1243; margin-bottom:10px;">Διαθέσιμες Εφαρμογές & Παιχνίδια</h4>
+      <div id="store-list"></div>
+      <div style="background:#ebe3f0; padding:12px; border-radius:10px; margin-top:14px;">
+        <h5 style="margin-bottom:8px; color:#4a1243;">➕ Εγκατάσταση Προσαρμοσμένου Προγράμματος / Web App</h5>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <input type="text" id="cust-icon" value="🎮" style="width:45px; padding:6px; text-align:center; border-radius:6px; border:1px solid #bbb;">
+          <input type="text" id="cust-name" placeholder="Όνομα (π.χ. YouTube)" style="flex:1; padding:6px; border-radius:6px; border:1px solid #bbb;">
+          <input type="text" id="cust-url" placeholder="URL (π.χ. https://...)" style="flex:1; padding:6px; border-radius:6px; border:1px solid #bbb;">
+          <button class="store-btn" onclick="installCustomApp()">Λήψη & Εγκατάσταση</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div id="win-cp" class="window" data-title="🎛️ Πίνακας Ελέγχου" style="top: 45px; left: 145px; width: 640px; height: 440px; display: none;">
     <div class="title-bar" onmousedown="dragWindow(event, 'win-cp')">
-      <span>🎛️ Πίνακας Ελέγχου — Όλα τα στοιχεία</span>
+      <span>🎛️ Πίνακας Ελέγχου</span>
       <div class="win-controls"><button onclick="minApp('win-cp')">—</button><button onclick="maxApp('win-cp')">⬜</button><button class="close-btn" onclick="closeApp('win-cp')">✖</button></div>
     </div>
     <div class="window-content main-area">
       <h4 style="color:#4a1243;">Προσαρμογή των ρυθμίσεων του υπολογιστή σας</h4>
       <div class="cp-grid">
-        <div class="cp-item" onclick="openApp('win-settings','⚙️ Ρυθμίσεις'); showSetTab('sys');"><span style="font-size:28px;">🛡️</span><div><h5>Σύστημα και Ασφάλεια</h5><p>Κατάσταση PLUM OS 5.0, προστασία API και αποθηκευτικός χώρος</p></div></div>
-        <div class="cp-item" onclick="openApp('win-browser','🌐 Browser')"><span style="font-size:28px;">🌍</span><div><h5>Δίκτυο και Διαδίκτυο</h5><p>Σύνδεση OpenRouter API, PLUM Browser και κατάσταση δικτύου</p></div></div>
-        <div class="cp-item" onclick="openApp('win-settings','⚙️ Ρυθμίσεις'); showSetTab('pers');"><span style="font-size:28px;">🎨</span><div><h5>Εμφάνιση και Εξατομίκευση</h5><p>Αλλαγή φόντου επιφάνειας εργασίας, θεμάτων και γραμματοσειρών</p></div></div>
-        <div class="cp-item" onclick="openApp('win-pc','🖥️ Αυτός ο Υπολογιστής')"><span style="font-size:28px;">📦</span><div><h5>Προγράμματα & Λήψεις</h5><p>Διαχείριση εφαρμογών PLUM AI, Terminal και Λήψεων</p></div></div>
-        <div class="cp-item" onclick="openApp('win-settings','⚙️ Ρυθμίσεις'); showSetTab('acc');"><span style="font-size:28px;">👤</span><div><h5>Λογαριασμοί Χρηστών</h5><p>Διαχειριστής: Aggelos (Χωρίς κωδικό πρόσβασης)</p></div></div>
-        <div class="cp-item" onclick="alert('Ζώνη ώρας: (UTC+02:00) Αθήνα, Βουκουρέστι')"><span style="font-size:28px;">🕒</span><div><h5>Ρολόι και Περιοχή</h5><p>Ημερομηνία, ώρα συστήματος και Ελληνική γλώσσα</p></div></div>
+        <div class="cp-item" onclick="openApp('win-settings','⚙️ Ρυθμίσεις'); showSetTab('update');"><span style="font-size:28px;">🔄</span><div><h5>PLUM Update & Ασφάλεια</h5><p>Ρύθμιση συχνότητας ενημερώσεων και αναβάθμιση έκδοσης</p></div></div>
+        <div class="cp-item" onclick="openApp('win-store','🏪 PLUM Store')"><span style="font-size:28px;">🏪</span><div><h5>Προγράμματα & PLUM Store</h5><p>Κατέβασμα νέων εφαρμογών και διαχείριση εγκατεστημένων</p></div></div>
+        <div class="cp-item" onclick="openApp('win-settings','⚙️ Ρυθμίσεις'); showSetTab('pers');"><span style="font-size:28px;">🎨</span><div><h5>Εμφάνιση και Εξατομίκευση</h5><p>Αλλαγή φόντου επιφάνειας εργασίας και εικονιδίων</p></div></div>
+        <div class="cp-item" onclick="openApp('win-browser','🌐 Browser')"><span style="font-size:28px;">🌍</span><div><h5>Δίκτυο και Διαδίκτυο</h5><p>Σύνδεση OpenRouter API και PLUM Browser</p></div></div>
       </div>
     </div>
   </div>
+
   <div id="win-plum" class="window" data-title="🤖 PLUM AI" style="top: 20px; left: 100px; width: 720px; height: 540px;">
     <div class="title-bar" onmousedown="dragWindow(event, 'win-plum')">
       <span>🤖 PLUM AI</span>
@@ -161,14 +179,13 @@
 
   <div id="win-browser" class="window" data-title="🌐 Browser" style="top: 50px; left: 160px; width: 750px; height: 510px; display: none;">
     <div class="title-bar" onmousedown="dragWindow(event, 'win-browser')">
-      <span>🌐 PLUM Browser</span>
+      <span id="browser-title">🌐 PLUM Browser</span>
       <div class="win-controls"><button onclick="minApp('win-browser')">—</button><button onclick="maxApp('win-browser')">⬜</button><button class="close-btn" onclick="closeApp('win-browser')">✖</button></div>
     </div>
     <div class="browser-bar"><input type="text" id="url-input" value="https://wikipedia.org" onkeypress="if(event.key==='Enter') goUrl()"><button onclick="goUrl()">Μετάβαση</button></div>
     <div class="window-content"><iframe id="browser-frame" src="https://wikipedia.org" style="width: 100%; height: 100%; border: none;"></iframe></div>
   </div>
-
-  <div id="win-media" class="window" data-title="🎬 Πολυμέσα" style="top: 65px; left: 190px; width: 600px; height: 440px; display: none;">
+<div id="win-media" class="window" data-title="🎬 Πολυμέσα" style="top: 65px; left: 190px; width: 600px; height: 440px; display: none;">
     <div class="title-bar" onmousedown="dragWindow(event, 'win-media')">
       <span>🎬 Αναπαραγωγή Πολυμέσων (PLUM Media)</span>
       <div class="win-controls"><button onclick="minApp('win-media')">—</button><button onclick="maxApp('win-media')">⬜</button><button class="close-btn" onclick="closeApp('win-media')">✖</button></div>
@@ -185,7 +202,7 @@
       <div class="win-controls"><button onclick="minApp('win-term')">—</button><button class="close-btn" onclick="closeApp('win-term')">✖</button></div>
     </div>
     <div class="window-content">
-      <div id="term-out">PLUM OS Terminal [Έκδοση 5.0] — Γράψε "help" για εντολές.</div>
+      <div id="term-out">PLUM OS Pro Terminal — Γράψε "help" για εντολές.</div>
       <div class="term-in-row"><span>plum@os:~$</span><input type="text" id="term-input" onkeypress="if(event.key==='Enter') runCmd()"></div>
     </div>
   </div>
@@ -215,20 +232,46 @@
     </div>
   </div>
 
-  <div id="win-settings" class="window" data-title="⚙️ Ρυθμίσεις" style="top: 60px; left: 180px; width: 620px; height: 430px; display: none;">
+  <div id="win-settings" class="window" data-title="⚙️ Ρυθμίσεις" style="top: 60px; left: 180px; width: 650px; height: 450px; display: none;">
     <div class="title-bar" onmousedown="dragWindow(event, 'win-settings')">
       <span>⚙️ Ρυθμίσεις PLUM OS</span>
       <div class="win-controls"><button onclick="minApp('win-settings')">—</button><button onclick="maxApp('win-settings')">⬜</button><button class="close-btn" onclick="closeApp('win-settings')">✖</button></div>
     </div>
     <div class="window-content split-layout">
       <div class="sidebar">
+        <button class="side-btn" onclick="showSetTab('update')">🔄 PLUM Update</button>
         <button class="side-btn" onclick="showSetTab('pers')">🎨 Εξατομίκευση</button>
         <button class="side-btn" onclick="showSetTab('sys')">💻 Σύστημα</button>
-        <button class="side-btn" onclick="showSetTab('acc')">👤 Λογαριασμός</button>
         <button class="side-btn" onclick="showSetTab('about')">ℹ️ Πληροφορίες</button>
       </div>
       <div class="main-area">
-        <div id="set-tab-pers">
+        <div id="set-tab-update">
+          <h4>🔄 PLUM Update & Πρόγραμμα Αναβαθμίσεων</h4><br>
+          <div class="drive-card">
+            <span style="font-size:36px;">🟣</span>
+            <div style="flex:1;">
+              <strong id="upd-status">Είστε ενημερωμένοι!</strong>
+              <p style="font-size:12px;color:#555;margin-top:4px;">Τρέχουσα έκδοση: <strong id="cur-ver-label">PLUM OS 5.0 Pro</strong></p>
+              <p style="font-size:12px;color:#555;" id="next-upd-date">Επόμενη αναβάθμιση: σε 10,5 ημέρες</p>
+            </div>
+          </div>
+          <div class="set-row">
+            <span><strong>Συχνότητα αυτόματων ενημερώσεων:</strong></span>
+            <select id="upd-interval-select" onchange="changeUpdInterval(this.value)" style="padding:5px; border-radius:6px;">
+              <option value="1">Κάθε 1 ημέρα</option>
+              <option value="3">Κάθε 3 ημέρες</option>
+              <option value="7">Κάθε 1 εβδομάδα (7 ημέρες)</option>
+              <option value="10.5" selected>Κάθε 1,5 εβδομάδα (10,5 ημέρες)</option>
+              <option value="30">Κάθε 1 μήνα (30 ημέρες)</option>
+              <option value="0">Μόνο χειροκίνητα (Απενεργοποιημένο)</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+            <button class="store-btn" onclick="checkUpdates(false)">Έλεγχος τώρα</button>
+            <button class="store-btn" style="background:#5a189a;" onclick="checkUpdates(true)">⚡ Αναβάθμιση Τώρα (Next Version)</button>
+          </div>
+        </div>
+        <div id="set-tab-pers" style="display:none;">
           <h4>Επιλογή Ταπετσαρίας</h4>
           <div class="wallpapers">
             <button class="wp-btn" style="background: linear-gradient(135deg, #1f083a, #5c1a54, #2c5364);" onclick="setWallpaper('linear-gradient(135deg, #1f083a, #5c1a54, #2c5364)')">PLUM Purple</button>
@@ -245,29 +288,28 @@
           <div class="set-row"><span>Επαναφορά Γραμμής Εργασιών</span><button onclick="resetPins()" style="padding:5px 10px;background:#7a206f;color:white;border:none;border-radius:5px;cursor:pointer;">Επαναφορά</button></div>
           <div class="set-row"><span>Επαναφορά Εργοστασιακών Ρυθμίσεων</span><button onclick="localStorage.clear(); restartOS();" style="padding:5px 10px;background:#e81123;color:white;border:none;border-radius:5px;cursor:pointer;">Επαναφορά</button></div>
         </div>
-        <div id="set-tab-acc" style="display:none;">
-          <h4>Λογαριασμός Χρήστη</h4><br>
-          <div class="drive-card"><span style="font-size:36px;">🟣</span><div><strong>Aggelos</strong><p style="font-size:12px;color:#555;">Διαχειριστής PLUM OS • Χωρίς κωδικό</p></div></div>
-        </div>
         <div id="set-tab-about" style="display:none;">
           <h4>Προδιαγραφές PLUM OS</h4><br>
-          <div class="set-row"><span>Έκδοση Λειτουργικού</span><strong>PLUM OS 5.0 Pro</strong></div>
+          <div class="set-row"><span>Έκδοση Λειτουργικού</span><strong id="about-ver">PLUM OS 5.0 Pro</strong></div>
           <div class="set-row"><span>Πυρήνας Νοημοσύνης</span><strong>PLUM AI (OpenRouter)</strong></div>
         </div>
       </div>
     </div>
   </div>
   <div id="start-menu">
-    <h4 style="color:#e0aaff; padding-bottom:6px; border-bottom:1px solid #444;">🟣 PLUM OS 5.0</h4>
-    <div class="start-item" data-app="win-pc" data-title="🖥️ Αυτός ο Υπολογιστής" onclick="openApp('win-pc', '🖥️ Αυτός ο Υπολογιστής'); closeStartMenu();">🖥️ Αυτός ο Υπολογιστής</div>
-    <div class="start-item" data-app="win-cp" data-title="🎛️ Πίνακας Ελέγχου" onclick="openApp('win-cp', '🎛️ Πίνακας Ελέγχου'); closeStartMenu();">🎛️ Πίνακας Ελέγχου</div>
-    <div class="start-item" data-app="win-plum" data-title="🤖 PLUM AI" onclick="openApp('win-plum', '🤖 PLUM AI'); closeStartMenu();">🤖 PLUM AI</div>
-    <div class="start-item" data-app="win-browser" data-title="🌐 Browser" onclick="openApp('win-browser', '🌐 Browser'); closeStartMenu();">🌐 PLUM Browser</div>
-    <div class="start-item" data-app="win-media" data-title="🎬 Πολυμέσα" onclick="openApp('win-media', '🎬 Πολυμέσα'); closeStartMenu();">🎬 Πολυμέσα</div>
-    <div class="start-item" data-app="win-term" data-title="⬛ Terminal" onclick="openApp('win-term', '⬛ Terminal'); closeStartMenu();">⬛ Terminal</div>
-    <div class="start-item" data-app="win-notes" data-title="📝 Σημειώσεις" onclick="openApp('win-notes', '📝 Σημειώσεις'); closeStartMenu();">📝 Σημειώσεις</div>
-    <div class="start-item" data-app="win-calc" data-title="🧮 Αριθμομηχανή" onclick="openApp('win-calc', '🧮 Αριθμομηχανή'); closeStartMenu();">🧮 Αριθμομηχανή</div>
-    <div class="start-item" data-app="win-settings" data-title="⚙️ Ρυθμίσεις" onclick="openApp('win-settings', '⚙️ Ρυθμίσεις'); closeStartMenu();">⚙️ Ρυθμίσεις</div>
+    <h4 id="start-ver-title" style="color:#e0aaff; padding-bottom:6px; border-bottom:1px solid #444;">🟣 PLUM OS 5.0 Pro</h4>
+    <div id="start-apps-list">
+      <div class="start-item" data-app="win-pc" data-title="🖥️ Αυτός ο Υπολογιστής" onclick="openApp('win-pc', '🖥️ Αυτός ο Υπολογιστής'); closeStartMenu();">🖥️ Αυτός ο Υπολογιστής</div>
+      <div class="start-item" data-app="win-store" data-title="🏪 PLUM Store" onclick="openApp('win-store', '🏪 PLUM Store'); closeStartMenu();">🏪 PLUM Store</div>
+      <div class="start-item" data-app="win-cp" data-title="🎛️ Πίνακας Ελέγχου" onclick="openApp('win-cp', '🎛️ Πίνακας Ελέγχου'); closeStartMenu();">🎛️ Πίνακας Ελέγχου</div>
+      <div class="start-item" data-app="win-plum" data-title="🤖 PLUM AI" onclick="openApp('win-plum', '🤖 PLUM AI'); closeStartMenu();">🤖 PLUM AI</div>
+      <div class="start-item" data-app="win-browser" data-title="🌐 Browser" onclick="openApp('win-browser', '🌐 Browser'); closeStartMenu();">🌐 PLUM Browser</div>
+      <div class="start-item" data-app="win-media" data-title="🎬 Πολυμέσα" onclick="openApp('win-media', '🎬 Πολυμέσα'); closeStartMenu();">🎬 Πολυμέσα</div>
+      <div class="start-item" data-app="win-term" data-title="⬛ Terminal" onclick="openApp('win-term', '⬛ Terminal'); closeStartMenu();">⬛ Terminal</div>
+      <div class="start-item" data-app="win-notes" data-title="📝 Σημειώσεις" onclick="openApp('win-notes', '📝 Σημειώσεις'); closeStartMenu();">📝 Σημειώσεις</div>
+      <div class="start-item" data-app="win-calc" data-title="🧮 Αριθμομηχανή" onclick="openApp('win-calc', '🧮 Αριθμομηχανή'); closeStartMenu();">🧮 Αριθμομηχανή</div>
+      <div class="start-item" data-app="win-settings" data-title="⚙️ Ρυθμίσεις" onclick="openApp('win-settings', '⚙️ Ρυθμίσεις'); closeStartMenu();">⚙️ Ρυθμίσεις</div>
+    </div>
     <div class="power-row">
       <button class="power-btn" onclick="restartOS()">🔄 Επανεκκίνηση</button>
       <button class="power-btn off" onclick="shutdownOS()">⏻ Τερματισμός</button>
@@ -281,187 +323,237 @@
       <div class="task-divider"></div>
       <div id="task-apps"></div>
     </div>
-    <div id="clock">00:00</div>
+    <div id="clock" style="font-size:12px;">00:00</div>
   </div>
+
   <script>
     let highestZ = 20;
-    let pinnedApps = JSON.parse(localStorage.getItem('plum_pins')) || [
-      { id: 'win-plum', title: '🤖 PLUM AI' },
-      { id: 'win-browser', title: '🌐 Browser' }
-    ];
+    let updDays = parseFloat(localStorage.getItem('plum_upd_days'));
+    if (isNaN(updDays)) updDays = 10.5;
+    let minorVer = parseInt(localStorage.getItem('plum_minor_ver')) || 0;
+    let lastUpdTime = parseInt(localStorage.getItem('plum_last_upd')) || Date.now();
+    localStorage.setItem('plum_last_upd', lastUpdTime);
 
+    function getFullVersion() { return 'PLUM OS 5.' + minorVer + ' Pro'; }
+
+    function changeUpdInterval(val) {
+      updDays = parseFloat(val);
+      localStorage.setItem('plum_upd_days', updDays);
+      applyVersionUI();
+    }
+
+    function applyVersionUI() {
+      const v = getFullVersion();
+      document.title = v;
+      document.getElementById('cur-ver-label').innerText = v;
+      document.getElementById('about-ver').innerText = v;
+      document.getElementById('start-ver-title').innerText = '🟣 ' + v;
+      document.getElementById('upd-interval-select').value = String(updDays);
+      document.querySelectorAll('.os-ver-text').forEach(el => el.innerText = 'Τοπικός Δίσκος (C:) — ' + v);
+      if (updDays === 0) {
+        document.getElementById('next-upd-date').innerText = 'Αυτόματες ενημερώσεις: Απενεργοποιημένες (Μόνο χειροκίνητα)';
+      } else {
+        const nextDate = new Date(lastUpdTime + updDays * 24 * 60 * 60 * 1000);
+        document.getElementById('next-upd-date').innerText = 'Επόμενη αναβάθμιση (ανά ' + updDays + ' ημέρες): ' + nextDate.toLocaleDateString('el-GR');
+      }
+    }
+
+    function checkUpdates(forceNow) {
+      const now = Date.now();
+      const intervalMs = updDays * 24 * 60 * 60 * 1000;
+      if (forceNow || (updDays > 0 && (now - lastUpdTime >= intervalMs))) {
+        minorVer++;
+        lastUpdTime = now;
+        localStorage.setItem('plum_minor_ver', minorVer);
+        localStorage.setItem('plum_last_upd', lastUpdTime);
+        const newVer = getFullVersion();
+        document.getElementById('upd-status').innerText = 'Αναβάθμιση σε ' + newVer + '...';
+        const ps = document.getElementById('power-screen');
+        document.getElementById('power-logo').style.display = 'flex';
+        document.getElementById('power-spin').style.display = 'block';
+        document.getElementById('wake-btn').style.display = 'none';
+        document.getElementById('power-text').innerText = 'Εγκατάσταση ενημέρωσης ' + newVer + ' (100%)...';
+        ps.style.display = 'flex';
+        setTimeout(() => {
+          ps.style.display = 'none';
+          applyVersionUI();
+          document.getElementById('upd-status').innerText = 'Επιτυχής αναβάθμιση σε ' + newVer + '!';
+          runBoot();
+        }, 2400);
+      } else {
+        document.getElementById('upd-status').innerText = 'Δεν υπάρχουν νέες ενημερώσεις ακόμη.';
+      }
+    }
+    const storeCatalog = [
+      { id: 'app-mc', icon: '⛏️', name: 'Minecraft Classic', desc: 'Το αυθεντικό Minecraft στον browser', url: 'https://minecraft.net' },
+      { id: 'app-2048', icon: '🔢', name: '2048 Puzzle', desc: 'Κλασικό παιχνίδι λογικής', url: 'https://play2048.co' },
+      { id: 'app-wiki', icon: '📚', name: 'Wikipedia Reader', desc: 'Εγκυκλοπαίδεια online', url: 'https://wikipedia.org' },
+      { id: 'app-photopea', icon: '🎨', name: 'Photopea Studio', desc: 'Επεξεργασία εικόνων τύπου Photoshop', url: 'https://photopea.com' }
+    ];
+    let installedApps = JSON.parse(localStorage.getItem('plum_installed')) || [];
+
+    function renderStore() {
+      const list = document.getElementById('store-list');
+      list.textContent = '';
+      storeCatalog.forEach(app => {
+        const isInst = installedApps.some(a => a.id === app.id);
+        const card = document.createElement('div'); card.className = 'store-card';
+        const info = document.createElement('div');
+        const title = document.createElement('strong'); title.textContent = app.icon + ' ' + app.name;
+        const desc = document.createElement('p'); desc.style.fontSize = '12px'; desc.style.color = '#555'; desc.textContent = app.desc;
+        info.appendChild(title); info.appendChild(desc);
+        const btn = document.createElement('button'); btn.className = 'store-btn';
+        btn.textContent = isInst ? '✓ Εγκατεστημένο' : '⬇️ Λήψη'; btn.disabled = isInst;
+        btn.onclick = () => downloadAndInstall(app, btn);
+        card.appendChild(info); card.appendChild(btn); list.appendChild(card);
+      });
+    }
+
+    function downloadAndInstall(app, btn) {
+      let pct = 0; btn.disabled = true;
+      const iv = setInterval(() => {
+        pct += 25; btn.textContent = 'Λήψη ' + pct + '%...';
+        if (pct >= 100) {
+          clearInterval(iv); btn.textContent = '✓ Εγκατεστημένο';
+          if (!installedApps.some(a => a.id === app.id)) {
+            installedApps.push(app);
+            localStorage.setItem('plum_installed', JSON.stringify(installedApps));
+            renderInstalledApps();
+          }
+        }
+      }, 250);
+    }
+
+    function installCustomApp() {
+      const icon = document.getElementById('cust-icon').value || '📦';
+      const name = document.getElementById('cust-name').value.trim();
+      let url = document.getElementById('cust-url').value.trim();
+      if (!name || !url) return alert('Συμπλήρωσε όνομα και URL!');
+      if (!url.startsWith('http')) url = 'https://' + url;
+      const newApp = { id: 'cust-' + Date.now(), icon, name, url };
+      installedApps.push(newApp);
+      localStorage.setItem('plum_installed', JSON.stringify(installedApps));
+      document.getElementById('cust-name').value = ''; document.getElementById('cust-url').value = '';
+      renderInstalledApps();
+      alert('Το πρόγραμμα "' + name + '" εγκαταστάθηκε στο Desktop!');
+    }
+
+    function renderInstalledApps() {
+      document.querySelectorAll('.custom-desktop-icon').forEach(e => e.remove());
+      const desk = document.getElementById('desktop'), grid = document.getElementById('installed-grid');
+      grid.textContent = '';
+      installedApps.forEach(app => {
+        const dIcon = document.createElement('div'); dIcon.className = 'icon custom-desktop-icon';
+        const sp = document.createElement('span'); sp.textContent = app.icon;
+        const p = document.createElement('p'); p.textContent = app.name;
+        dIcon.appendChild(sp); dIcon.appendChild(p); dIcon.onclick = () => launchWebApp(app);
+        desk.appendChild(dIcon);
+
+        const fCard = document.createElement('div'); fCard.className = 'folder-card';
+        const fSp = document.createElement('span'); fSp.style.fontSize = '30px'; fSp.textContent = app.icon;
+        const fP = document.createElement('p'); fP.style.fontSize = '12px'; fP.style.marginTop = '5px'; fP.textContent = app.name;
+        fCard.appendChild(fSp); fCard.appendChild(fP); fCard.onclick = () => launchWebApp(app);
+        grid.appendChild(fCard);
+      });
+    }
+
+    function launchWebApp(app) {
+      openApp('win-browser', '🌐 Browser');
+      document.getElementById('browser-title').textContent = app.icon + ' ' + app.name;
+      document.getElementById('url-input').value = app.url;
+      document.getElementById('browser-frame').src = app.url;
+    }
+
+    let pinnedApps = JSON.parse(localStorage.getItem('plum_pins')) || [{ id: 'win-plum', title: '🤖 PLUM AI' }, { id: 'win-browser', title: '🌐 Browser' }];
     function renderPins() {
-      const container = document.getElementById('pinned-apps');
-      container.innerHTML = '';
+      const c = document.getElementById('pinned-apps'); c.textContent = '';
       pinnedApps.forEach(app => {
-        const btn = document.createElement('button');
-        btn.className = 'pinned-btn';
-        btn.dataset.pinId = app.id;
-        btn.innerText = app.title;
-        btn.onclick = () => openApp(app.id, app.title);
-        container.appendChild(btn);
+        const btn = document.createElement('button'); btn.className = 'pinned-btn'; btn.dataset.pinId = app.id; btn.textContent = app.title;
+        btn.onclick = () => openApp(app.id, app.title); c.appendChild(btn);
       });
       localStorage.setItem('plum_pins', JSON.stringify(pinnedApps));
     }
-
-    function pinApp(id, title) {
-      if (!pinnedApps.some(a => a.id === id)) {
-        pinnedApps.push({ id, title });
-        renderPins();
-        const tab = document.getElementById('tab-' + id);
-        if (tab) tab.remove();
-      }
-    }
-
-    function unpinApp(id) {
-      pinnedApps = pinnedApps.filter(a => a.id !== id);
-      renderPins();
-    }
-
-    function resetPins() {
-      pinnedApps = [{ id: 'win-plum', title: '🤖 PLUM AI' }, { id: 'win-browser', title: '🌐 Browser' }];
-      renderPins();
-    }
+    function pinApp(id, title) { if (!pinnedApps.some(a => a.id === id)) { pinnedApps.push({ id, title }); renderPins(); const t = document.getElementById('tab-' + id); if (t) t.remove(); } }
+    function unpinApp(id) { pinnedApps = pinnedApps.filter(a => a.id !== id); renderPins(); }
+    function resetPins() { pinnedApps = [{ id: 'win-plum', title: '🤖 PLUM AI' }, { id: 'win-browser', title: '🌐 Browser' }]; renderPins(); }
 
     function handleRightClick(e) {
       e.preventDefault();
-      const menu = document.getElementById('ctx-menu');
-      menu.innerHTML = '';
-      const pinEl = e.target.closest('.pinned-btn');
-      const appEl = e.target.closest('[data-app]');
-      const winEl = e.target.closest('.window');
-
-      if (pinEl) {
-        addCtxItem('❌ Ξεκαρφίτσωμα από τη γραμμή εργασιών', () => unpinApp(pinEl.dataset.pinId));
-      } else if (appEl) {
-        const id = appEl.dataset.app, title = appEl.dataset.title;
-        addCtxItem('▶️ Άνοιγμα εφαρμογής', () => openApp(id, title));
-        addCtxItem('📌 Καρφίτσωμα στη γραμμή εργασιών', () => pinApp(id, title));
-      } else if (winEl) {
-        const id = winEl.id, title = winEl.dataset.title || 'Εφαρμογή';
-        addCtxItem('📌 Καρφίτσωμα στη γραμμή εργασιών', () => pinApp(id, title));
-        addCtxItem('— Ελαχιστοποίηση', () => minApp(id));
-        addCtxItem('✖ Κλείσιμο παραθύρου', () => closeApp(id));
-      } else {
-        addCtxItem('🔄 Ανανέωση επιφάνειας εργασίας', () => { document.getElementById('desktop').style.opacity = '0.5'; setTimeout(() => document.getElementById('desktop').style.opacity = '1', 150); });
-        addCtxItem('📝 Νέο Σημείωμα', () => openApp('win-notes', '📝 Σημειώσεις'));
+      const menu = document.getElementById('ctx-menu'); menu.textContent = '';
+      const pinEl = e.target.closest('.pinned-btn'), appEl = e.target.closest('[data-app]'), winEl = e.target.closest('.window');
+      if (pinEl) addCtxItem('❌ Ξεκαρφίτσωμα', () => unpinApp(pinEl.dataset.pinId));
+      else if (appEl) { addCtxItem('▶️ Άνοιγμα', () => openApp(appEl.dataset.app, appEl.dataset.title)); addCtxItem('📌 Καρφίτσωμα στο Taskbar', () => pinApp(appEl.dataset.app, appEl.dataset.title)); }
+      else if (winEl) { addCtxItem('📌 Καρφίτσωμα στο Taskbar', () => pinApp(winEl.id, winEl.dataset.title || 'Εφαρμογή')); addCtxItem('✖ Κλείσιμο', () => closeApp(winEl.id)); }
+      else {
+        addCtxItem('🏪 Κατέβασμα Προγραμμάτων (PLUM Store)', () => openApp('win-store', '🏪 PLUM Store'));
+        addCtxItem('🔄 Ρυθμίσεις PLUM Update', () => { openApp('win-settings', '⚙️ Ρυθμίσεις'); showSetTab('update'); });
         addCtxItem('🎨 Αλλαγή Ταπετσαρίας', () => { openApp('win-settings', '⚙️ Ρυθμίσεις'); showSetTab('pers'); });
-        addCtxItem('🎛️ Πίνακας Ελέγχου', () => openApp('win-cp', '🎛️ Πίνακας Ελέγχου'));
-        addCtxItem('⬛ Άνοιγμα Terminal', () => openApp('win-term', '⬛ Terminal'));
       }
-
       menu.style.display = 'flex';
-      let x = e.clientX, y = e.clientY;
-      if (x + 230 > window.innerWidth) x = window.innerWidth - 235;
-      if (y + menu.offsetHeight > window.innerHeight) y = window.innerHeight - menu.offsetHeight - 10;
-      menu.style.left = x + 'px';
-      menu.style.top = y + 'px';
+      menu.style.left = Math.min(e.clientX, window.innerWidth - 230) + 'px';
+      menu.style.top = Math.min(e.clientY, window.innerHeight - 140) + 'px';
     }
-
-    function addCtxItem(text, fn) {
-      const div = document.createElement('div');
-      div.className = 'ctx-item';
-      div.innerText = text;
-      div.onclick = () => { hideCtxMenu(); fn(); };
-      document.getElementById('ctx-menu').appendChild(div);
-    }
+    function addCtxItem(text, fn) { const d = document.createElement('div'); d.className = 'ctx-item'; d.textContent = text; d.onclick = () => { hideCtxMenu(); fn(); }; document.getElementById('ctx-menu').appendChild(d); }
     function hideCtxMenu() { document.getElementById('ctx-menu').style.display = 'none'; }
 
-    function runBoot() {}
+    function runBoot() {
       const bs = document.getElementById('boot-screen'), bt = document.getElementById('boot-text');
-      bs.style.display = 'flex'; bs.style.opacity = '1'; bt.innerText = 'Εκκίνηση PLUM OS 5.0...';
-      setTimeout(() => { bt.innerText = 'Φόρτωση PLUM AI & Υπηρεσιών...'; }, 1100);
-      setTimeout(() => { bs.style.opacity = '0'; setTimeout(() => { bs.style.display = 'none'; }, 500); }, 2400);
+      bs.style.display = 'flex'; bs.style.opacity = '1'; bt.textContent = 'Εκκίνηση ' + getFullVersion() + '...';
+      setTimeout(() => { bs.style.opacity = '0'; setTimeout(() => { bs.style.display = 'none'; }, 500); }, 2000);
+    }
     function restartOS() {
-      closeStartMenu();
-      const ps = document.getElementById('power-screen');
-      document.getElementById('power-logo').style.display = 'flex';
-      document.getElementById('power-spin').style.display = 'block';
-      document.getElementById('wake-btn').style.display = 'none';
-      document.getElementById('power-text').innerText = 'Επανεκκίνηση του PLUM OS...';
-      ps.style.display = 'flex';
-      setTimeout(() => {
-        ps.style.display = 'none';
-        document.querySelectorAll('.window').forEach(w => {
-          if (w.id !== 'win-plum') w.style.display = 'none';
-        });
-        runBoot();
-      }, 1800);
+      closeStartMenu(); const ps = document.getElementById('power-screen');
+      document.getElementById('power-logo').style.display = 'flex'; document.getElementById('power-spin').style.display = 'block';
+      document.getElementById('wake-btn').style.display = 'none'; document.getElementById('power-text').textContent = 'Επανεκκίνηση του ' + getFullVersion() + '...';
+      ps.style.display = 'flex'; setTimeout(() => { ps.style.display = 'none'; runBoot(); }, 1800);
     }
-
     function shutdownOS() {
-      closeStartMenu();
-      const ps = document.getElementById('power-screen');
-      document.getElementById('power-logo').style.display = 'flex';
-      document.getElementById('power-spin').style.display = 'block';
-      document.getElementById('wake-btn').style.display = 'none';
-      document.getElementById('power-text').innerText = 'Τερματισμός λειτουργίας...';
+      closeStartMenu(); const ps = document.getElementById('power-screen');
+      document.getElementById('power-logo').style.display = 'flex'; document.getElementById('power-spin').style.display = 'block';
+      document.getElementById('wake-btn').style.display = 'none'; document.getElementById('power-text').textContent = 'Τερματισμός λειτουργίας...';
       ps.style.display = 'flex';
-      setTimeout(() => {
-        document.getElementById('power-logo').style.display = 'none';
-        document.getElementById('power-spin').style.display = 'none';
-        document.getElementById('power-text').innerText = 'Ο υπολογιστής απενεργοποιήθηκε.';
-        document.getElementById('wake-btn').style.display = 'block';
-      }, 2000);
+      setTimeout(() => { document.getElementById('power-logo').style.display = 'none'; document.getElementById('power-spin').style.display = 'none'; document.getElementById('power-text').textContent = 'Ο υπολογιστής απενεργοποιήθηκε.'; document.getElementById('wake-btn').style.display = 'block'; }, 1800);
     }
-
-    function powerOnOS() {
-      document.getElementById('power-screen').style.display = 'none';
-      runBoot();
-    }
-
+    function powerOnOS() { document.getElementById('power-screen').style.display = 'none'; runBoot(); }
     function toggleStartMenu() { const m = document.getElementById('start-menu'); m.style.display = m.style.display === 'flex' ? 'none' : 'flex'; }
     function closeStartMenu() { document.getElementById('start-menu').style.display = 'none'; }
-    function openApp(id, title) {
+    function openApp(id, title) {}
       const win = document.getElementById(id); win.style.display = 'flex'; highestZ++; win.style.zIndex = highestZ;
-      const isPinned = pinnedApps.some(a => a.id === id);
-      if (!isPinned && !document.getElementById('tab-' + id)) {
-        const btn = document.createElement('button'); btn.className = 'task-tab'; btn.id = 'tab-' + id; btn.innerText = title;
+      if (!pinnedApps.some(a => a.id === id) && !document.getElementById('tab-' + id)) {
+        const btn = document.createElement('button'); btn.className = 'task-tab'; btn.id = 'tab-' + id; btn.textContent = title;
         btn.onclick = () => openApp(id, title); document.getElementById('task-apps').appendChild(btn);
-      }
-    }
-    function openWebGame(url, title) {
-      openApp('win-browser', '🌐 Browser');
-      document.getElementById('url-input').value = url;
-      document.getElementById('browser-frame').src = url;
+      {
     }
     function minApp(id) { document.getElementById(id).style.display = 'none'; }
     function maxApp(id) { const win = document.getElementById(id); win.classList.toggle('maximized'); highestZ++; win.style.zIndex = highestZ; }
     function closeApp(id) { document.getElementById(id).style.display = 'none'; const tab = document.getElementById('tab-' + id); if (tab) tab.remove(); }
     function dragWindow(e, id) {
       if (e.target.tagName === 'BUTTON') return;
-      const win = document.getElementById(id); if (win.classList.contains('maximized')) return;
+ const win = document.getElementById(id); if (win.classList.contains('maximized')) return;
       highestZ++; win.style.zIndex = highestZ;
       let shiftX = e.clientX - win.getBoundingClientRect().left, shiftY = e.clientY - win.getBoundingClientRect().top;
       function onMouseMove(ev) { win.style.left = ev.pageX - shiftX + 'px'; win.style.top = ev.pageY - shiftY + 'px'; }
       document.addEventListener('mousemove', onMouseMove);
       document.onmouseup = () => { document.removeEventListener('mousemove', onMouseMove); document.onmouseup = null; };
     }
-    function showExpTab(tab) { ['pc', 'downloads', 'docs', 'media'].forEach(t => document.getElementById('exp-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
-    function showSetTab(tab) { ['pers', 'sys', 'acc', 'about'].forEach(t => document.getElementById('set-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
+    function showExpTab(tab) {} ['pc', 'apps', 'docs', 'media'].forEach(t => document.getElementById('exp-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
+    function showSetTab(tab) { ['update', 'pers', 'sys', 'about'].forEach(t => document.getElementById('set-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
     function setIconSize(sz) { document.querySelectorAll('#desktop .icon span').forEach(el => el.style.fontSize = sz); }
     function loadMedia(e) { const file = e.target.files[0]; if (file) { document.getElementById('media-player').src = URL.createObjectURL(file); document.getElementById('media-player').play(); } }
     function runCmd() {
       const inp = document.getElementById('term-input'), out = document.getElementById('term-out'), cmd = inp.value.trim().toLowerCase();
       out.textContent += '\nplum@os:~$ ' + inp.value + '\n'; inp.value = '';
-      if (cmd === 'help') out.textContent += 'Εντολές: help, ls, whoami, date, open ai, open pc, open cp, clear, reboot, shutdown\n';
-      else if (cmd === 'ls') out.textContent += 'Desktop/  Downloads/  Documents/  Media/  ControlPanel/\n';
-      else if (cmd === 'whoami') out.textContent += 'Aggelos (Administrator - PLUM OS 5.0)\n';
-      else if (cmd === 'date') out.textContent += new Date().toLocaleString('el-GR') + '\n';
-      else if (cmd === 'open ai') openApp('win-plum', '🤖 PLUM AI');
-      else if (cmd === 'open pc') openApp('win-pc', '🖥️ Αυτός ο Υπολογιστής');
-      else if (cmd === 'open cp') openApp('win-cp', '🎛️ Πίνακας Ελέγχου');
+      if (cmd === 'help') out.textContent += 'Εντολές: help, ver, update, store, clear, reboot, shutdown\n';
+      else if (cmd === 'ver') out.textContent += getFullVersion() + '\n';
+      else if (cmd === 'update') checkUpdates(true);
+      else if (cmd === 'store') openApp('win-store', '🏪 PLUM Store');
       else if (cmd === 'clear') out.textContent = '';
       else if (cmd === 'reboot') restartOS();
       else if (cmd === 'shutdown') shutdownOS();
       else if (cmd !== '') out.textContent += 'Άγνωστη εντολή: ' + cmd + '\n';
       out.scrollTop = out.scrollHeight;
     }
-    function goUrl() {
-      let url = document.getElementById('url-input').value.trim();
-      if (!url.startsWith('http')) url = 'https://' + url;
-      document.getElementById('url-input').value = url; document.getElementById('browser-frame').src = url;
-    }
+    function goUrl() { let url = document.getElementById('url-input').value.trim(); if (!url.startsWith('http')) url = 'https://' + url; document.getElementById('url-input').value = url; document.getElementById('browser-frame').src = url; }
     function calcAdd(v) { const d = document.getElementById('calc-disp'); d.value = d.value === '0' ? v : d.value + v; }
     function calcClear() { document.getElementById('calc-disp').value = '0'; }
     function calcBack() { const d = document.getElementById('calc-disp'); d.value = d.value.length > 1 ? d.value.slice(0, -1) : '0'; }
@@ -471,13 +563,12 @@
 
     if (localStorage.getItem('plum_wp')) document.getElementById('desktop').style.background = localStorage.getItem('plum_wp');
     if (localStorage.getItem('plum_notes')) document.getElementById('notepad').value = localStorage.getItem('plum_notes');
+    applyVersionUI();
+    renderStore();
+    renderInstalledApps();
     renderPins();
-    runBoot();
-
-    setInterval(() => {
-      const now = new Date();
-      document.getElementById('clock').innerText = now.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' }) + ' | ' + now.toLocaleDateString('el-GR');
-    }, 1000);
-    </script>
-</body>
-</html>
+    if (updDays > 0 && (Date.now() - lastUpdTime >= updDays * 24 * 60 * 60 * 1000)) { checkUpdates(false); } else { runBoot(); }
+    setInterval(() => { const now = new Date(); document.getElementById('clock').textContent = now.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' }) + ' | ' + now.toLocaleDateString('el-GR'); }, 1000);
+     </script>
+     </body>
+     </html>
