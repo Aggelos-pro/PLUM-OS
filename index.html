@@ -2,252 +2,53 @@
 <html lang="el">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PLUM OS 2.0</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
     body { overflow: hidden; height: 100vh; width: 100vw; user-select: none; }
-
-    #desktop {
-      width: 100%;
-      height: calc(100vh - 46px);
-      background: linear-gradient(135deg, #1f083a, #5c1a54, #2c5364);
-      background-size: cover;
-      background-position: center;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex-wrap: wrap;
-      align-content: flex-start;
-      gap: 15px;
-      transition: background 0.4s ease;
-    }
-
-    .icon {
-      width: 85px;
-      text-align: center;
-      color: white;
-      cursor: pointer;
-      padding: 10px 5px;
-      border-radius: 10px;
-      transition: 0.2s;
-    }
-    .icon:hover { background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(5px); }
+    #desktop { width: 100%; height: calc(100vh - 46px); background: linear-gradient(135deg, #1f083a, #5c1a54, #2c5364); padding: 20px; display: flex; flex-direction: column; flex-wrap: wrap; align-content: flex-start; gap: 15px; }
+    .icon { width: 85px; text-align: center; color: white; cursor: pointer; padding: 10px 5px; border-radius: 10px; }
+    .icon:hover { background: rgba(255, 255, 255, 0.2); }
     .icon span { font-size: 34px; display: block; }
-    .icon p { font-size: 12px; margin-top: 6px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
-
-    .window {
-      position: absolute;
-      background: rgba(245, 240, 248, 0.94);
-      backdrop-filter: blur(15px);
-      border-radius: 12px;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.45);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.4);
-      resize: both;
-      min-width: 280px;
-      min-height: 200px;
-    }
-    .window.maximized {
-      top: 0 !important;
-      left: 0 !important;
-      width: 100vw !important;
-      height: calc(100vh - 46px) !important;
-      border-radius: 0;
-      resize: none;
-    }
-
-    .title-bar {
-      background: linear-gradient(90deg, #4a1243, #7a206f);
-      color: white;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: grab;
-      font-weight: 600;
-      font-size: 14px;
-    }
+    .icon p { font-size: 12px; margin-top: 6px; text-shadow: 0 1px 3px black; }
+    .window { position: absolute; background: #f5f0f8; border-radius: 12px; box-shadow: 0 15px 35px rgba(0,0,0,0.45); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #5c1a54; resize: both; min-width: 280px; min-height: 200px; }
+    .window.maximized { top: 0 !important; left: 0 !important; width: 100vw !important; height: calc(100vh - 46px) !important; border-radius: 0; resize: none; }
+    .title-bar { background: linear-gradient(90deg, #4a1243, #7a206f); color: white; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; cursor: grab; font-weight: bold; font-size: 14px; }
     .win-controls { display: flex; gap: 6px; }
-    .win-controls button {
-      border: none;
-      color: white;
-      border-radius: 5px;
-      width: 26px;
-      height: 22px;
-      cursor: pointer;
-      font-size: 12px;
-      background: rgba(255,255,255,0.15);
-      transition: 0.2s;
-    }
-    .win-controls button:hover { background: rgba(255,255,255,0.3); }
+    .win-controls button { border: none; color: white; border-radius: 5px; width: 26px; height: 22px; cursor: pointer; background: rgba(255,255,255,0.2); }
     .win-controls .close-btn:hover { background: #e81123; }
-
-    .window-content {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    #notepad { width: 100%; height: 100%; border: none; resize: none; padding: 15px; outline: none; font-size: 15px; background: transparent; user-select: text; }
-
-    .browser-bar {
-      display: flex;
-      gap: 6px;
-      padding: 8px;
-      background: #e9e1ee;
-      border-bottom: 1px solid #ccc;
-    }
-    .browser-bar input {
-      flex: 1;
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: 1px solid #bbb;
-      outline: none;
-    }
-    .browser-bar button {
-      padding: 6px 12px;
-      background: #7a206f;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .calc-display {
-      width: 100%;
-      padding: 15px;
-      font-size: 26px;
-      text-align: right;
-      border: none;
-      background: #23192d;
-      color: white;
-      outline: none;
-    }
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      padding: 10px;
-      flex: 1;
-    }
-    .calc-grid button {
-      font-size: 18px;
-      border: none;
-      border-radius: 8px;
-      background: white;
-      cursor: pointer;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    }
-    .calc-grid button:hover { background: #ebd9f2; }
+    .window-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    #notepad { width: 100%; height: 100%; border: none; resize: none; padding: 15px; outline: none; font-size: 15px; user-select: text; }
+    .browser-bar { display: flex; gap: 6px; padding: 8px; background: #e9e1ee; border-bottom: 1px solid #ccc; }
+    .browser-bar input { flex: 1; padding: 6px 10px; border-radius: 6px; border: 1px solid #bbb; }
+    .browser-bar button { padding: 6px 12px; background: #7a206f; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    .calc-display { width: 100%; padding: 15px; font-size: 26px; text-align: right; border: none; background: #23192d; color: white; }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 10px; flex: 1; }
+    .calc-grid button { font-size: 18px; border: none; border-radius: 8px; background: white; cursor: pointer; }
     .calc-grid .op { background: #7a206f; color: white; }
-    .calc-grid .op:hover { background: #5c1a54; }
-
-    .settings-box { padding: 20px; overflow-y: auto; }
-    .settings-box h3 { margin-bottom: 12px; color: #4a1243; }
-    .wallpapers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-    .wp-btn {
-      height: 60px;
-      border-radius: 8px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      color: white;
-      font-weight: bold;
-      text-shadow: 0 1px 3px black;
-    }
-    .wp-btn:hover { border-color: #7a206f; }
-
-    #start-menu {
-      position: absolute;
-      bottom: 52px;
-      left: 10px;
-      width: 280px;
-      background: rgba(30, 22, 40, 0.95);
-      backdrop-filter: blur(20px);
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.15);
-      color: white;
-      padding: 15px;
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-      z-index: 9999;
-    }
-    #start-menu h4 { padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.15); color: #e0aaff; margin-bottom: 4px; }
-    .start-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 9px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: 0.2s;
-      font-size: 14px;
-    }
+    .settings-box { padding: 20px; }
+    .wallpapers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 20px; }
+    .wp-btn { height: 55px; border-radius: 8px; border: none; cursor: pointer; color: white; font-weight: bold; }
+    #start-menu { position: absolute; bottom: 52px; left: 10px; width: 260px; background: #1e1628; border-radius: 12px; color: white; padding: 15px; display: none; flex-direction: column; gap: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); z-index: 9999; }
+    .start-item { padding: 9px; border-radius: 8px; cursor: pointer; font-size: 14px; }
     .start-item:hover { background: rgba(255,255,255,0.15); }
-
-    #taskbar {
-      height: 46px;
-      background: rgba(20, 15, 28, 0.92);
-      backdrop-filter: blur(15px);
-      color: white;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 15px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-    }
+    #taskbar { height: 46px; background: #140f1c; color: white; display: flex; justify-content: space-between; align-items: center; padding: 0 15px; }
     .task-left { display: flex; align-items: center; gap: 10px; }
-    #start-btn {
-      background: linear-gradient(135deg, #8e2de2, #4a00e0);
-      color: white;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 14px;
-    }
+    #start-btn { background: #7a206f; color: white; border: none; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; }
     #task-apps { display: flex; gap: 6px; }
-    .task-tab {
-      background: rgba(255,255,255,0.12);
-      color: white;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 13px;
-    }
-    .task-tab:hover { background: rgba(255,255,255,0.25); }
-    #clock { font-size: 12px; text-align: right; line-height: 1.3; }
+    .task-tab { background: rgba(255,255,255,0.15); color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
   </style>
 </head>
 <body>
-
   <div id="desktop" onclick="closeStartMenu()">
-    <div class="icon" onclick="openApp('win-plum', '🤖 PLUM AI')">
-      <span>🤖</span><p>PLUM AI</p>
-    </div>
-    <div class="icon" onclick="openApp('win-browser', '🌐 Browser')">
-      <span>🌐</span><p>Browser</p>
-    </div>
-    <div class="icon" onclick="openApp('win-notes', '📝 Σημειώσεις')">
-      <span>📝</span><p>Σημειώσεις</p>
-    </div>
-    <div class="icon" onclick="openApp('win-calc', '🧮 Αριθμομηχανή')">
-      <span>🧮</span><p>Αριθμομηχανή</p>
-    </div>
-    <div class="icon" onclick="openApp('win-settings', '⚙️ Ρυθμίσεις')">
-      <span>⚙️</span><p>Ρυθμίσεις</p>
-    </div>
+    <div class="icon" onclick="openApp('win-plum', '🤖 PLUM AI')"><span>🤖</span><p>PLUM AI</p></div>
+    <div class="icon" onclick="openApp('win-browser', '🌐 Browser')"><span>🌐</span><p>Browser</p></div>
+    <div class="icon" onclick="openApp('win-notes', '📝 Σημειώσεις')"><span>📝</span><p>Σημειώσεις</p></div>
+    <div class="icon" onclick="openApp('win-calc', '🧮 Αριθμομηχανή')"><span>🧮</span><p>Αριθμομηχανή</p></div>
+    <div class="icon" onclick="openApp('win-settings', '⚙️ Ρυθμίσεις')"><span>⚙️</span><p>Ρυθμίσεις</p></div>
   </div>
 
-  <!-- 1. PLUM AI -->
-  <div id="win-plum" class="window" style="top: 25px; left: 110px; width: 720px; height: 560px;">
+  <div id="win-plum" class="window" style="top: 25px; left: 110px; width: 720px; height: 550px;">
     <div class="title-bar" onmousedown="dragWindow(event, 'win-plum')">
       <span>🤖 PLUM AI</span>
       <div class="win-controls">
@@ -261,7 +62,6 @@
     </div>
   </div>
 
-  <!-- 2. Browser -->
   <div id="win-browser" class="window" style="top: 50px; left: 160px; width: 760px; height: 520px; display: none;">
     <div class="title-bar" onmousedown="dragWindow(event, 'win-browser')">
       <span>🌐 PLUM Browser</span>
@@ -280,7 +80,6 @@
     </div>
   </div>
 
-  <!-- 3. Σημειώσεις -->
   <div id="win-notes" class="window" style="top: 80px; left: 220px; width: 420px; height: 400px; display: none;">
     <div class="title-bar" onmousedown="dragWindow(event, 'win-notes')">
       <span>📝 Σημειώσεις</span>
@@ -291,11 +90,9 @@
       </div>
     </div>
     <div class="window-content">
-      <textarea id="notepad" placeholder="Γράψε εδώ... Αποθηκεύεται αυτόματα!" oninput="saveNotes()"></textarea>
+      <textarea id="notepad" placeholder="Γράψε εδώ..." oninput="saveNotes()"></textarea>
     </div>
   </div>
-
-  <!-- 4. Αριθμομηχανή -->
   <div id="win-calc" class="window" style="top: 90px; left: 300px; width: 290px; height: 390px; display: none;">
     <div class="title-bar" onmousedown="dragWindow(event, 'win-calc')">
       <span>🧮 Αριθμομηχανή</span>
@@ -308,7 +105,127 @@
       <input type="text" id="calc-disp" class="calc-display" readonly value="0">
       <div class="calc-grid">
         <button onclick="calcClear()" class="op">C</button>
-        <button onclick="calcAdd('/')" class="op">÷</button>
-        <button onclick="calcAdd('*')" class="op">×</button>
-        <button onclick="calcBack()" class="op">⌫</button>
+        <button onclick="calcAdd('/')" class="op">/</button>
+        <button onclick="calcAdd('*')" class="op">*</button>
+        <button onclick="calcBack()" class="op">DEL</button>
         <button onclick="calcAdd('7')">7</button>
+        <button onclick="calcAdd('8')">8</button>
+        <button onclick="calcAdd('9')">9</button>
+        <button onclick="calcAdd('-')" class="op">-</button>
+        <button onclick="calcAdd('4')">4</button>
+        <button onclick="calcAdd('5')">5</button>
+        <button onclick="calcAdd('6')">6</button>
+        <button onclick="calcAdd('+')" class="op">+</button>
+        <button onclick="calcAdd('1')">1</button>
+        <button onclick="calcAdd('2')">2</button>
+        <button onclick="calcAdd('3')">3</button>
+        <button onclick="calcEval()" class="op">=</button>
+        <button onclick="calcAdd('0')" style="grid-column: span 2;">0</button>
+        <button onclick="calcAdd('.')">.</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="win-settings" class="window" style="top: 100px; left: 260px; width: 420px; height: 350px; display: none;">
+    <div class="title-bar" onmousedown="dragWindow(event, 'win-settings')">
+      <span>⚙️ Ρυθμίσεις</span>
+      <div class="win-controls">
+        <button onclick="minApp('win-settings')">—</button>
+        <button class="close-btn" onclick="closeApp('win-settings')">✖</button>
+      </div>
+    </div>
+    <div class="window-content settings-box">
+      <h3>Επιλογή Ταπετσαρίας</h3>
+      <div class="wallpapers">
+        <button class="wp-btn" style="background: linear-gradient(135deg, #1f083a, #5c1a54, #2c5364);" onclick="setWallpaper('linear-gradient(135deg, #1f083a, #5c1a54, #2c5364)')">PLUM Default</button>
+        <button class="wp-btn" style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);" onclick="setWallpaper('linear-gradient(135deg, #0f2027, #203a43, #2c5364)')">Deep Ocean</button>
+        <button class="wp-btn" style="background: linear-gradient(135deg, #ff512f, #dd2476);" onclick="setWallpaper('linear-gradient(135deg, #ff512f, #dd2476)')">Sunset Glow</button>
+        <button class="wp-btn" style="background: linear-gradient(135deg, #11998e, #38ef7d);" onclick="setWallpaper('linear-gradient(135deg, #11998e, #38ef7d)')">Aurora Green</button>
+      </div>
+      <p style="font-size: 13px;"><strong>PLUM OS 2.0</strong> — Web Desktop Environment</p>
+    </div>
+  </div>
+
+  <div id="start-menu">
+    <h4 style="color:#e0aaff; padding-bottom:6px; border-bottom:1px solid #444;">🟣 PLUM OS 2.0</h4>
+    <div class="start-item" onclick="openApp('win-plum', '🤖 PLUM AI'); closeStartMenu();">🤖 PLUM AI</div>
+    <div class="start-item" onclick="openApp('win-browser', '🌐 Browser'); closeStartMenu();">🌐 Browser</div>
+    <div class="start-item" onclick="openApp('win-notes', '📝 Σημειώσεις'); closeStartMenu();">📝 Σημειώσεις</div>
+    <div class="start-item" onclick="openApp('win-calc', '🧮 Αριθμομηχανή'); closeStartMenu();">🧮 Αριθμομηχανή</div>
+    <div class="start-item" onclick="openApp('win-settings', '⚙️ Ρυθμίσεις'); closeStartMenu();">⚙️ Ρυθμίσεις</div>
+    <div class="start-item" onclick="location.reload()">🔄 Επανεκκίνηση</div>
+  </div>
+
+  <div id="taskbar">
+    <div class="task-left">
+      <button id="start-btn" onclick="toggleStartMenu()">🟣 PLUM</button>
+      <div id="task-apps">
+        <button class="task-tab" id="tab-win-plum" onclick="openApp('win-plum', '🤖 PLUM AI')">🤖 PLUM AI</button>
+      </div>
+    </div>
+    <div id="clock">00:00</div>
+  </div>
+
+  <script>
+    let highestZ = 20;
+    function toggleStartMenu() {
+      const m = document.getElementById('start-menu');
+      m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+    }
+    function closeStartMenu() { document.getElementById('start-menu').style.display = 'none'; }
+    function openApp(id, title) {
+      const win = document.getElementById(id);
+      win.style.display = 'flex';
+      highestZ++; win.style.zIndex = highestZ;
+      if (!document.getElementById('tab-' + id)) {
+        const btn = document.createElement('button');
+        btn.className = 'task-tab'; btn.id = 'tab-' + id; btn.innerText = title;
+        btn.onclick = () => openApp(id, title);
+        document.getElementById('task-apps').appendChild(btn);
+      }
+    }
+    function minApp(id) { document.getElementById(id).style.display = 'none'; }
+    function maxApp(id) {
+      const win = document.getElementById(id);
+      win.classList.toggle('maximized');
+      highestZ++; win.style.zIndex = highestZ;
+    }
+    function closeApp(id) {
+      document.getElementById(id).style.display = 'none';
+      const tab = document.getElementById('tab-' + id);
+      if (tab) tab.remove();
+    }
+    function dragWindow(e, id) {
+      if (e.target.tagName === 'BUTTON') return;
+      const win = document.getElementById(id);
+      if (win.classList.contains('maximized')) return;
+      highestZ++; win.style.zIndex = highestZ;
+      let shiftX = e.clientX - win.getBoundingClientRect().left;
+      let shiftY = e.clientY - win.getBoundingClientRect().top;
+      function onMouseMove(ev) { win.style.left = ev.pageX - shiftX + 'px'; win.style.top = ev.pageY - shiftY + 'px'; }
+      document.addEventListener('mousemove', onMouseMove);
+      document.onmouseup = () => { document.removeEventListener('mousemove', onMouseMove); document.onmouseup = null; };
+    }
+    function goUrl() {
+      let url = document.getElementById('url-input').value.trim();
+      if (!url.startsWith('http')) url = 'https://' + url;
+      document.getElementById('url-input').value = url;
+      document.getElementById('browser-frame').src = url;
+    }
+    function calcAdd(v) { const d = document.getElementById('calc-disp'); d.value = d.value === '0' ? v : d.value + v; }
+    function calcClear() { document.getElementById('calc-disp').value = '0'; }
+    function calcBack() { const d = document.getElementById('calc-disp'); d.value = d.value.length > 1 ? d.value.slice(0, -1) : '0'; }
+    function calcEval() { try { document.getElementById('calc-disp').value = eval(document.getElementById('calc-disp').value); } catch { document.getElementById('calc-disp').value = 'Σφάλμα'; } }
+    function setWallpaper(bg) { document.getElementById('desktop').style.background = bg; localStorage.setItem('plum_wp', bg); }
+    function saveNotes() { localStorage.setItem('plum_notes', document.getElementById('notepad').value); }
+    window.onload = () => {
+      if (localStorage.getItem('plum_wp')) document.getElementById('desktop').style.background = localStorage.getItem('plum_wp');
+      if (localStorage.getItem('plum_notes')) document.getElementById('notepad').value = localStorage.getItem('plum_notes');
+    };
+    setInterval(() => {
+      const now = new Date();
+      document.getElementById('clock').innerText = now.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' }) + ' | ' + now.toLocaleDateString('el-GR');
+    }, 1000);
+  </script>
+</body>
+</html>
