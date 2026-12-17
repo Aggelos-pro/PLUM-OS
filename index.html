@@ -372,26 +372,43 @@
       bs.style.display = 'flex'; bs.style.opacity = '1'; bt.innerText = 'Εκκίνηση PLUM OS 5.0...';
       setTimeout(() => { bt.innerText = 'Φόρτωση PLUM AI & Υπηρεσιών...'; }, 1100);
       setTimeout(() => { bs.style.opacity = '0'; setTimeout(() => { bs.style.display = 'none'; }, 500); }, 2400);
-    }
     function restartOS() {
       closeStartMenu();
       const ps = document.getElementById('power-screen');
-      document.getElementById('power-logo').style.display = 'flex'; document.getElementById('power-spin').style.display = 'block';
-      document.getElementById('wake-btn').style.display = 'none'; document.getElementById('power-text').innerText = 'Επανεκκίνηση του PLUM OS...';
-      ps.style.display = 'flex'; setTimeout(() => { location.reload(); }, 1800);
+      document.getElementById('power-logo').style.display = 'flex';
+      document.getElementById('power-spin').style.display = 'block';
+      document.getElementById('wake-btn').style.display = 'none';
+      document.getElementById('power-text').innerText = 'Επανεκκίνηση του PLUM OS...';
+      ps.style.display = 'flex';
+      setTimeout(() => {
+        ps.style.display = 'none';
+        document.querySelectorAll('.window').forEach(w => {
+          if (w.id !== 'win-plum') w.style.display = 'none';
+        });
+        runBoot();
+      }, 1800);
     }
+
     function shutdownOS() {
       closeStartMenu();
       const ps = document.getElementById('power-screen');
-      document.getElementById('power-logo').style.display = 'flex'; document.getElementById('power-spin').style.display = 'block';
-      document.getElementById('wake-btn').style.display = 'none'; document.getElementById('power-text').innerText = 'Τερματισμός λειτουργίας...';
+      document.getElementById('power-logo').style.display = 'flex';
+      document.getElementById('power-spin').style.display = 'block';
+      document.getElementById('wake-btn').style.display = 'none';
+      document.getElementById('power-text').innerText = 'Τερματισμός λειτουργίας...';
       ps.style.display = 'flex';
       setTimeout(() => {
-        document.getElementById('power-logo').style.display = 'none'; document.getElementById('power-spin').style.display = 'none';
-        document.getElementById('power-text').innerText = 'Ο υπολογιστής απενεργοποιήθηκε.'; document.getElementById('wake-btn').style.display = 'block';
+        document.getElementById('power-logo').style.display = 'none';
+        document.getElementById('power-spin').style.display = 'none';
+        document.getElementById('power-text').innerText = 'Ο υπολογιστής απενεργοποιήθηκε.';
+        document.getElementById('wake-btn').style.display = 'block';
       }, 2000);
     }
-    function powerOnOS() { document.getElementById('power-screen').style.display = 'none'; runBoot(); }
+
+    function powerOnOS() {
+      document.getElementById('power-screen').style.display = 'none';
+      runBoot();
+    }
 
     function toggleStartMenu() { const m = document.getElementById('start-menu'); m.style.display = m.style.display === 'flex' ? 'none' : 'flex'; }
     function closeStartMenu() { document.getElementById('start-menu').style.display = 'none'; }
@@ -423,13 +440,7 @@
     function showExpTab(tab) { ['pc', 'downloads', 'docs', 'media'].forEach(t => document.getElementById('exp-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
     function showSetTab(tab) { ['pers', 'sys', 'acc', 'about'].forEach(t => document.getElementById('set-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
     function setIconSize(sz) { document.querySelectorAll('#desktop .icon span').forEach(el => el.style.fontSize = sz); }
-   function loadMedia(e) {
-      const file = e.target.files[0];
-      if (file) {
-        document.getElementById('media-player').src = URL.createObjectURL(file);
-        document.getElementById('media-player').play();
-      }
-    }
+    function loadMedia(e) { const file = e.target.files[0]; if (file) { document.getElementById('media-player').src = URL.createObjectURL(file); document.getElementById('media-player').play(); } }
     function runCmd() {
       const inp = document.getElementById('term-input'), out = document.getElementById('term-out'), cmd = inp.value.trim().toLowerCase();
       out.textContent += '\nplum@os:~$ ' + inp.value + '\n'; inp.value = '';
@@ -467,3 +478,6 @@
       const now = new Date();
       document.getElementById('clock').innerText = now.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' }) + ' | ' + now.toLocaleDateString('el-GR');
     }, 1000);
+  </script>
+</body>
+</html>
