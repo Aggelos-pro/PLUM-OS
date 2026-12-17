@@ -450,14 +450,17 @@
     function calcBack() { const d = document.getElementById('calc-disp'); d.value = d.value.length > 1 ? d.value.slice(0, -1) : '0'; }
     function calcEval() { try { document.getElementById('calc-disp').value = eval(document.getElementById('calc-disp').value); } catch { document.getElementById('calc-disp').value = 'Σφάλμα'; } }
     function setWallpaper(bg) { document.getElementById('desktop').style.background = bg; localStorage.setItem('plum_wp', bg); }
-function saveNotes() { localStorage.setItem('plum_notes', document.getElementById('notepad').value); }
-window.onload = () => {
-if (localStorage.getItem('plum_wp')) document.getElementById('desktop').style.background = localStorage.getItem('plum_wp');
-if (localStorage.getItem('plum_notes')) document.getElementById('notepad').value = localStorage.getItem('plum_notes');
-renderPins();
-runBoot();
-};
-setInterval(() => {
-const now = new Date();
-document.getElementById('clock').innerText = now.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' }) + ' | ' + now.toLocaleDateString('el-GR');
-}, 1000);
+    function saveNotes() { localStorage.setItem('plum_notes', document.getElementById('notepad').value); }
+
+    if (localStorage.getItem('plum_wp')) document.getElementById('desktop').style.background = localStorage.getItem('plum_wp');
+    if (localStorage.getItem('plum_notes')) document.getElementById('notepad').value = localStorage.getItem('plum_notes');
+    renderPins();
+    runBoot();
+
+    setInterval(() => {
+      const now = new Date();
+      document.getElementById('clock').innerText = now.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' }) + ' | ' + now.toLocaleDateString('el-GR');
+    }, 1000);
+  </script>
+</body>
+</html>
