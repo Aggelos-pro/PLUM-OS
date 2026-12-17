@@ -325,8 +325,7 @@
     </div>
     <div id="clock" style="font-size:12px;">00:00</div>
   </div>
-
-  <script>
+<script>
     let highestZ = 20;
     let updDays = parseFloat(localStorage.getItem('plum_upd_days'));
     if (isNaN(updDays)) updDays = 10.5;
@@ -351,7 +350,7 @@
       document.getElementById('upd-interval-select').value = String(updDays);
       document.querySelectorAll('.os-ver-text').forEach(el => el.innerText = 'Τοπικός Δίσκος (C:) — ' + v);
       if (updDays === 0) {
-        document.getElementById('next-upd-date').innerText = 'Αυτόματες ενημερώσεις: Απενεργοποιημένες (Μόνο χειροκίνητα)';
+        document.getElementById('next-upd-date').innerText = 'Αυτόματες ενημερώσεις: Απενεργοποιημένες';
       } else {
         const nextDate = new Date(lastUpdTime + updDays * 24 * 60 * 60 * 1000);
         document.getElementById('next-upd-date').innerText = 'Επόμενη αναβάθμιση (ανά ' + updDays + ' ημέρες): ' + nextDate.toLocaleDateString('el-GR');
@@ -379,11 +378,12 @@
           applyVersionUI();
           document.getElementById('upd-status').innerText = 'Επιτυχής αναβάθμιση σε ' + newVer + '!';
           runBoot();
-        }, 2400);
+        }, 2200);
       } else {
         document.getElementById('upd-status').innerText = 'Δεν υπάρχουν νέες ενημερώσεις ακόμη.';
       }
     }
+
     const storeCatalog = [
       { id: 'app-mc', icon: '⛏️', name: 'Minecraft Classic', desc: 'Το αυθεντικό Minecraft στον browser', url: 'https://minecraft.net' },
       { id: 'app-2048', icon: '🔢', name: '2048 Puzzle', desc: 'Κλασικό παιχνίδι λογικής', url: 'https://play2048.co' },
@@ -435,7 +435,7 @@
       localStorage.setItem('plum_installed', JSON.stringify(installedApps));
       document.getElementById('cust-name').value = ''; document.getElementById('cust-url').value = '';
       renderInstalledApps();
-      alert('Το πρόγραμμα "' + name + '" εγκαταστάθηκε στο Desktop!');
+      alert('Το πρόγραμμα "' + name + '" εγκαταστάθηκε!');
     }
 
     function renderInstalledApps() {
@@ -463,8 +463,8 @@
       document.getElementById('url-input').value = app.url;
       document.getElementById('browser-frame').src = app.url;
     }
-
     let pinnedApps = JSON.parse(localStorage.getItem('plum_pins')) || [{ id: 'win-plum', title: '🤖 PLUM AI' }, { id: 'win-browser', title: '🌐 Browser' }];
+
     function renderPins() {
       const c = document.getElementById('pinned-apps'); c.textContent = '';
       pinnedApps.forEach(app => {
@@ -473,7 +473,14 @@
       });
       localStorage.setItem('plum_pins', JSON.stringify(pinnedApps));
     }
-    function pinApp(id, title) { if (!pinnedApps.some(a => a.id === id)) { pinnedApps.push({ id, title }); renderPins(); const t = document.getElementById('tab-' + id); if (t) t.remove(); } }
+
+    function pinApp(id, title) {
+      if (!pinnedApps.some(a => a.id === id)) {
+        pinnedApps.push({ id, title }); renderPins();
+        const t = document.getElementById('tab-' + id); if (t) t.remove();
+      }
+    }
+
     function unpinApp(id) { pinnedApps = pinnedApps.filter(a => a.id !== id); renderPins(); }
     function resetPins() { pinnedApps = [{ id: 'win-plum', title: '🤖 PLUM AI' }, { id: 'win-browser', title: '🌐 Browser' }]; renderPins(); }
 
@@ -493,6 +500,7 @@
       menu.style.left = Math.min(e.clientX, window.innerWidth - 230) + 'px';
       menu.style.top = Math.min(e.clientY, window.innerHeight - 140) + 'px';
     }
+
     function addCtxItem(text, fn) { const d = document.createElement('div'); d.className = 'ctx-item'; d.textContent = text; d.onclick = () => { hideCtxMenu(); fn(); }; document.getElementById('ctx-menu').appendChild(d); }
     function hideCtxMenu() { document.getElementById('ctx-menu').style.display = 'none'; }
 
@@ -501,12 +509,14 @@
       bs.style.display = 'flex'; bs.style.opacity = '1'; bt.textContent = 'Εκκίνηση ' + getFullVersion() + '...';
       setTimeout(() => { bs.style.opacity = '0'; setTimeout(() => { bs.style.display = 'none'; }, 500); }, 2000);
     }
+
     function restartOS() {
       closeStartMenu(); const ps = document.getElementById('power-screen');
       document.getElementById('power-logo').style.display = 'flex'; document.getElementById('power-spin').style.display = 'block';
       document.getElementById('wake-btn').style.display = 'none'; document.getElementById('power-text').textContent = 'Επανεκκίνηση του ' + getFullVersion() + '...';
       ps.style.display = 'flex'; setTimeout(() => { ps.style.display = 'none'; runBoot(); }, 1800);
     }
+
     function shutdownOS() {
       closeStartMenu(); const ps = document.getElementById('power-screen');
       document.getElementById('power-logo').style.display = 'flex'; document.getElementById('power-spin').style.display = 'block';
@@ -514,29 +524,30 @@
       ps.style.display = 'flex';
       setTimeout(() => { document.getElementById('power-logo').style.display = 'none'; document.getElementById('power-spin').style.display = 'none'; document.getElementById('power-text').textContent = 'Ο υπολογιστής απενεργοποιήθηκε.'; document.getElementById('wake-btn').style.display = 'block'; }, 1800);
     }
+
     function powerOnOS() { document.getElementById('power-screen').style.display = 'none'; runBoot(); }
     function toggleStartMenu() { const m = document.getElementById('start-menu'); m.style.display = m.style.display === 'flex' ? 'none' : 'flex'; }
     function closeStartMenu() { document.getElementById('start-menu').style.display = 'none'; }
+
     function openApp(id, title) {
-      const win = document.getElementById(id); win.style.display = 'flex'; highestZ++; win.style.zIndex = highestZ;
-      if (!pinnedApps.some(a => a.id === id) && !document.getElementById('tab-' + id)) {
-        const btn = document.createElement('button'); btn.className = 'task-tab'; btn.id = 'tab-' + id; btn.textContent = title;
-        btn.onclick = () => openApp(id, title); document.getElementById('task-apps').appendChild(btn);
-      }
-    function minApp(id) {
-      document.getElementById(id).style.display = 'none';
-    }
-    function maxApp(id) {
       const win = document.getElementById(id);
-      win.classList.toggle('maximized');
+      win.style.display = 'flex';
       highestZ++;
       win.style.zIndex = highestZ;
+      if (!pinnedApps.some(a => a.id === id) && !document.getElementById('tab-' + id)) {
+        const btn = document.createElement('button');
+        btn.className = 'task-tab';
+        btn.id = 'tab-' + id;
+        btn.textContent = title;
+        btn.onclick = () => openApp(id, title);
+        document.getElementById('task-apps').appendChild(btn);
+      }
     }
-    function closeApp(id) {
-      document.getElementById(id).style.display = 'none';
-      const tab = document.getElementById('tab-' + id);
-      if (tab) tab.remove();
-    }
+
+    function minApp(id) { document.getElementById(id).style.display = 'none'; }
+    function maxApp(id) { const win = document.getElementById(id); win.classList.toggle('maximized'); highestZ++; win.style.zIndex = highestZ; }
+    function closeApp(id) { document.getElementById(id).style.display = 'none'; const tab = document.getElementById('tab-' + id); if (tab) tab.remove(); }
+
     function dragWindow(e, id) {
       if (e.target.tagName === 'BUTTON') return;
       const win = document.getElementById(id);
@@ -545,22 +556,19 @@
       win.style.zIndex = highestZ;
       let shiftX = e.clientX - win.getBoundingClientRect().left;
       let shiftY = e.clientY - win.getBoundingClientRect().top;
-      function onMouseMove(ev) {
-        win.style.left = ev.pageX - shiftX + 'px';
-        win.style.top = ev.pageY - shiftY + 'px';
-      }
+      function onMouseMove(ev) { win.style.left = ev.pageX - shiftX + 'px'; win.style.top = ev.pageY - shiftY + 'px'; }
       document.addEventListener('mousemove', onMouseMove);
-      document.onmouseup = () => {
-        document.removeEventListener('mousemove', onMouseMove);
-        document.onmouseup = null;
-      }}
-    function showExpTab(tab) {} ['pc', 'apps', 'docs', 'media'].forEach(t => document.getElementById('exp-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
+      document.onmouseup = () => { document.removeEventListener('mousemove', onMouseMove); document.onmouseup = null; };
+    }
+
+    function showExpTab(tab) { ['pc', 'apps', 'docs', 'media'].forEach(t => document.getElementById('exp-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
     function showSetTab(tab) { ['update', 'pers', 'sys', 'about'].forEach(t => document.getElementById('set-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
     function setIconSize(sz) { document.querySelectorAll('#desktop .icon span').forEach(el => el.style.fontSize = sz); }
     function loadMedia(e) { const file = e.target.files[0]; if (file) { document.getElementById('media-player').src = URL.createObjectURL(file); document.getElementById('media-player').play(); } }
+
     function runCmd() {
       const inp = document.getElementById('term-input'), out = document.getElementById('term-out'), cmd = inp.value.trim().toLowerCase();
-      out.textContent += '\nplum@os:~$ ' + inp.value + '\n'; inp.value = '';
+      out.textContent += '\nplum@os:~\$ ' + inp.value + '\n'; inp.value = '';
       if (cmd === 'help') out.textContent += 'Εντολές: help, ver, update, store, clear, reboot, shutdown\n';
       else if (cmd === 'ver') out.textContent += getFullVersion() + '\n';
       else if (cmd === 'update') checkUpdates(true);
@@ -571,6 +579,7 @@
       else if (cmd !== '') out.textContent += 'Άγνωστη εντολή: ' + cmd + '\n';
       out.scrollTop = out.scrollHeight;
     }
+
     function goUrl() { let url = document.getElementById('url-input').value.trim(); if (!url.startsWith('http')) url = 'https://' + url; document.getElementById('url-input').value = url; document.getElementById('browser-frame').src = url; }
     function calcAdd(v) { const d = document.getElementById('calc-disp'); d.value = d.value === '0' ? v : d.value + v; }
     function calcClear() { document.getElementById('calc-disp').value = '0'; }
@@ -587,6 +596,6 @@
     renderPins();
     if (updDays > 0 && (Date.now() - lastUpdTime >= updDays * 24 * 60 * 60 * 1000)) { checkUpdates(false); } else { runBoot(); }
     setInterval(() => { const now = new Date(); document.getElementById('clock').textContent = now.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' }) + ' | ' + now.toLocaleDateString('el-GR'); }, 1000);
-     </script>
-     </body>
-     </html>
+  </script>
+</body>
+</html>
