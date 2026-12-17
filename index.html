@@ -423,7 +423,13 @@
     function showExpTab(tab) { ['pc', 'downloads', 'docs', 'media'].forEach(t => document.getElementById('exp-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
     function showSetTab(tab) { ['pers', 'sys', 'acc', 'about'].forEach(t => document.getElementById('set-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
     function setIconSize(sz) { document.querySelectorAll('#desktop .icon span').forEach(el => el.style.fontSize = sz); }
-    function loadMedia(e) { const file = e.target.files[0]; if (file) { document.getElementById('media-player').src = URL.createObjectURL(file); document.getElementById('media-player').play(); } }
+   function loadMedia(e) {
+      const file = e.target.files[0];
+      if (file) {
+        document.getElementById('media-player').src = URL.createObjectURL(file);
+        document.getElementById('media-player').play();
+      }
+    }
     function runCmd() {
       const inp = document.getElementById('term-input'), out = document.getElementById('term-out'), cmd = inp.value.trim().toLowerCase();
       out.textContent += '\nplum@os:~$ ' + inp.value + '\n'; inp.value = '';
@@ -461,6 +467,3 @@
       const now = new Date();
       document.getElementById('clock').innerText = now.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' }) + ' | ' + now.toLocaleDateString('el-GR');
     }, 1000);
-  </script>
-</body>
-</html>
