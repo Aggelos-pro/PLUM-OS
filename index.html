@@ -529,12 +529,21 @@
     function closeApp(id) { document.getElementById(id).style.display = 'none'; const tab = document.getElementById('tab-' + id); if (tab) tab.remove(); }
     function dragWindow(e, id) {
       if (e.target.tagName === 'BUTTON') return;
- const win = document.getElementById(id); if (win.classList.contains('maximized')) return;
-      highestZ++; win.style.zIndex = highestZ;
-      let shiftX = e.clientX - win.getBoundingClientRect().left, shiftY = e.clientY - win.getBoundingClientRect().top;
-      function onMouseMove(ev) { win.style.left = ev.pageX - shiftX + 'px'; win.style.top = ev.pageY - shiftY + 'px'; }
+      const win = document.getElementById(id);
+      if (win.classList.contains('maximized')) return;
+      highestZ++;
+      win.style.zIndex = highestZ;
+      let shiftX = e.clientX - win.getBoundingClientRect().left;
+      let shiftY = e.clientY - win.getBoundingClientRect().top;
+      function onMouseMove(ev) {
+        win.style.left = ev.pageX - shiftX + 'px';
+        win.style.top = ev.pageY - shiftY + 'px';
+      }
       document.addEventListener('mousemove', onMouseMove);
-      document.onmouseup = () => { document.removeEventListener('mousemove', onMouseMove); document.onmouseup = null; };
+      document.onmouseup = () => {
+        document.removeEventListener('mousemove', onMouseMove);
+        document.onmouseup = null;
+      };
     }
     function showExpTab(tab) {} ['pc', 'apps', 'docs', 'media'].forEach(t => document.getElementById('exp-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
     function showSetTab(tab) { ['update', 'pers', 'sys', 'about'].forEach(t => document.getElementById('set-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
