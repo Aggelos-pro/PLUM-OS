@@ -367,7 +367,7 @@
     }
     function hideCtxMenu() { document.getElementById('ctx-menu').style.display = 'none'; }
 
-    function runBoot() {
+    function runBoot() {}
       const bs = document.getElementById('boot-screen'), bt = document.getElementById('boot-text');
       bs.style.display = 'flex'; bs.style.opacity = '1'; bt.innerText = 'Εκκίνηση PLUM OS 5.0...';
       setTimeout(() => { bt.innerText = 'Φόρτωση PLUM AI & Υπηρεσιών...'; }, 1100);
@@ -478,6 +478,6 @@
       const now = new Date();
       document.getElementById('clock').innerText = now.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' }) + ' | ' + now.toLocaleDateString('el-GR');
     }, 1000);
-    }</script>
+    </script>
 </body>
 </html>
