@@ -524,9 +524,20 @@
         btn.onclick = () => openApp(id, title); document.getElementById('task-apps').appendChild(btn);
       {
     }}
-    function minApp(id) { document.getElementById(id).style.display = 'none'; }
-    function maxApp(id) { const win = document.getElementById(id); win.classList.toggle('maximized'); highestZ++; win.style.zIndex = highestZ; }
-    function closeApp(id) { document.getElementById(id).style.display = 'none'; const tab = document.getElementById('tab-' + id); if (tab) tab.remove(); }
+    function minApp(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+    function maxApp(id) {
+      const win = document.getElementById(id);
+      win.classList.toggle('maximized');
+      highestZ++;
+      win.style.zIndex = highestZ;
+    }
+    function closeApp(id) {
+      document.getElementById(id).style.display = 'none';
+      const tab = document.getElementById('tab-' + id);
+      if (tab) tab.remove();
+    }
     function dragWindow(e, id) {
       if (e.target.tagName === 'BUTTON') return;
       const win = document.getElementById(id);
