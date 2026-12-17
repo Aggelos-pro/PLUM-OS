@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PLUM OS</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { overflow: hidden; height: 100vh; width: 100vw; }
+
+    /* Επιφάνεια Εργασίας */
+    #desktop {
+      width: 100%;
+      height: calc(100vh - 40px);
+      background: linear-gradient(135deg, #2b1055, #7597de);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Εικονίδια */
+    .icon {
+      width: 85px;
+      text-align: center;
+      color: white;
+      cursor: pointer;
+      user-select: none;
+      padding: 8px;
+      border-radius: 8px;
+    }
+    .icon:hover { background: rgba(255, 255, 255, 0.2); }
+    .icon span { font-size: 32px; }
+    .icon p { font-size: 13px; margin-top: 5px; text-shadow: 1px 1px 2px black; }
+
+    /* Παράθυρα */
+    .window {
+      position: absolute;
+      width: 450px;
+      height: 500px;
+      background: #f6f2f7;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #5c1a54;
+    }
+    .title-bar {
+      background: #5c1a54;
+      color: white;
+      padding: 10px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: grab;
+      user-select: none;
+      font-weight: bold;
+    }
+    .title-bar button {
+      background: #ff4d4d;
+      border: none;
+      color: white;
+      border-radius: 4px;
+      padding: 2px 8px;
+      cursor: pointer;
+    }
+    .window-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    /* PLUM AI Chat */
+    #chat { flex: 1; overflow-y: auto; background: #fff; padding: 10px; border-radius: 8px; margin-bottom: 10px; }
+    .msg { margin-bottom: 10px; line-height: 1.4; white-space: pre-wrap; }
+    .user { color: #7a206f; font-weight: bold; }
+    #input-box { display: flex; gap: 5px; }
+    #input-box input { flex: 1; padding: 8px; border-radius: 6px; border: 1px solid #ccc; }
+    #input-box button { padding: 8px 15px; background: #7a206f; color: white; border: none; border-radius: 6px; cursor: pointer; }
+
+    /* Σημειωματάριο */
+    #notepad { width: 100%; height: 100%; border: none; resize: none; padding: 10px; outline: none; border-radius: 8px; }
+
+    /* Γραμμή Εργασιών */
+    #taskbar {
+      height: 40px;
+      background: #1e1e2e;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 15px;
+    }
+    #start-btn {
+      background: #7a206f;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Desktop -->
+  <div id="desktop">
+    <div class="icon" onclick="openApp('win-plum')">
+      <span>🤖</span>
+      <p>PLUM AI</p>
+    </div>
+    <div class="icon" onclick="openApp('win-notes')">
+      <span>📝</span>
+      <p>Σημειώσεις</p>
+    </div>
+  </div>
+
+  <!-- Παράθυρο PLUM AI -->
+  <div class="window-content" style="padding: 0;">
+  <iframe src="https://aggelos-pro.github.io/PLUM-AI/" style="width: 100%; height: 100%; border: none;"></iframe>
+</div>" class="window" style="top: 40px; left: 120px;">
+    <div class="title-bar" onmousedown="dragWindow(event, 'win-plum')">
+      <span>PLUM AI</span>
+      <button onclick="closeApp('win-plum')">✖</button>
+    </div>
+    <div class="window-content">
+      <div id="chat"></div>
+      <div id="input-box">
+        <input type="text" id="prompt" placeholder="Ρώτησε το PLUM AI..." onkeypress="if(event.key==='Enter') send()">
+        <button onclick="send()">Αποστολή</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Παράθυρο Σημειώσεις -->
+  <div id="win-notes" class="window" style="top: 100px; left: 250px; display: none;">
+    <div class="title-bar" onmousedown="dragWindow(event, 'win-notes')">
+      <span>Σημειώσεις</span>
+      <button onclick="closeApp('win-notes')">✖</button>
+    </div>
+    <div class="window-content">
+      <textarea id="notepad" placeholder="Γράψε τις σημειώσεις σου..."></textarea>
+    </div>
+  </div>
+
+  <!-- Taskbar -->
+  <div id="taskbar">
+    <button id="start-btn" onclick="openApp('win-plum')">🟣 PLUM Start</button>
+    <div id="clock">00:00</div>
+  </div>
+
+  <script>
+    let highestZ = 10;
+
+    function openApp(id) {
+      const win = document.getElementById(id);
+      win.style.display = 'flex';
+      bringToFront(win);
+    }
+
+    function closeApp(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    function bringToFront(win) {
+      highestZ++;
+      win.style.zIndex = highestZ;
+    }
+
+    function dragWindow(e, id) {
+      const win = document.getElementById(id);
+      bringToFront(win);
+      let shiftX = e.clientX - win.getBoundingClientRect().left;
+      let shiftY = e.clientY - win.getBoundingClientRect().top;
+
+      function moveAt(pageX, pageY) {
+        win.style.left = pageX - shiftX + 'px';
+        win.style.top = pageY - shiftY + 'px';
+      }
+      function onMouseMove(event) { moveAt(event.pageX, event.pageY); }
+      document.addEventListener('mousemove', onMouseMove);
+      document.onmouseup = function() {
+        document.removeEventListener('mousemove', onMouseMove);
+        document.onmouseup = null;
+      };
+    }
+
+    setInterval(() => {
+      const now = new Date();
+      document.getElementById('clock').innerText = now.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' });
+    }, 1000);
+
+    // ΕΔΩ ΕΠΙΚΟΛΛΗΣΕ ΤΟΝ ΚΩΔΙΚΑ API_KEY, SYSTEM_PROMPT ΚΑΙ ΤΗ ΣΥΝΑΡΤΗΣΗ send() ΑΠΟ ΤΟ PLUM AI ΣΟΥ
+  </script>
+</body>
+</html>
