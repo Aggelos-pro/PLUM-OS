@@ -467,6 +467,16 @@
       document.getElementById('url-input').value = app.url;
       document.getElementById('browser-frame').src = app.url;
     }
+    let pinApps = JSON.parse(localStorage.getItem('plum_pins')) || [{ id: 'win-plum', title: '🤖 PLUM AI' }, { id: 'win-browser', title: '🌐 Browser' }];
+
+    function renderPins() {
+      const c = document.getElementById('pinned-apps'); c.textContent = '';
+      pinnedApps.forEach(app => {
+        const btn = document.createElement('button'); btn.className = 'pinned-btn'; btn.dataset.pinId = app.id; btn.textContent = app.title;
+        btn.onclick = () => openApp(app.id, app.title); c.appendChild(btn);
+      });
+      localStorage.setItem('plum_pins', JSON.stringify(pinnedApps));
+    }
     let pinnedApps = JSON.parse(localStorage.getItem('plum_pins')) || [{ id: 'win-plum', title: '🤖 PLUM AI' }, { id: 'win-browser', title: '🌐 Browser' }];
 
     function renderPins() {
@@ -487,7 +497,8 @@
 
     function unpinApp(id) { pinnedApps = pinnedApps.filter(a => a.id !== id); renderPins(); }
     function resetPins() { pinnedApps = [{ id: 'win-plum', title: '🤖 PLUM AI' }, { id: 'win-browser', title: '🌐 Browser' }]; renderPins(); }
-   function handleRightClick(e) {
+
+    function handleRightClick(e) {
       e.preventDefault();
       const menu = document.getElementById('ctx-menu');
       menu.textContent = '';
@@ -543,75 +554,7 @@
       menu.style.left = Math.min(e.clientX, window.innerWidth - 240) + 'px';
       menu.style.top = Math.min(e.clientY, window.innerHeight - 160) + 'px';
     }
-
-      if (pinEl) {        addCtxItem('❌ Ξεκαρφίτσωμα από το Taskbar', () => unpinApp(pinEl.dataset.pinId));
-      } else if (customEl) {
-        const cid = customEl.dataset.customId;
-        const cname = customEl.dataset.customName;
-        addCtxItem('▶️ Άνοιγμα εφαρμογής', () => {
-          const found = installedApps.find(a => a.id === cid);
-          if (found) launchWebApp(found);
-        });}
-      e.preventDefault();
-      const menu = document.getElementById('ctx-menu');
-      menu.textContent = '';
-
-      const pinEl = e.target.closest('.pinned-btn');
-      const customEl = e.target.closest('[data-custom-id]');
-      const appEl = e.target.closest('[data-app]');
-      const fileCard = e.target.closest('.folder-card');
-      const winEl = e.target.closest('.window');
-
-      if (pinEl) {
-        addCtxItem('❌ Ξεκαρφίτσωμα από το Taskbar', () => unpinApp(pinEl.dataset.pinId));
-      } else if (customEl) {
-        const cid = customEl.dataset.customId;
-        const cname = customEl.dataset.customName;
-        addCtxItem('▶️ Άνοιγμα εφαρμογής', () => {
-          const found = installedApps.find(a => a.id === cid);
-          if (found) launchWebApp(found);
-        });
-        addCtxItem('🗑️ Διαγραφή / Απεγκατάσταση', () => deleteCustomApp(cid, cname));
-      } else if (appEl) {
-        addCtxItem('▶️ Άνοιγμα', () => openApp(appEl.dataset.app, appEl.dataset.title));
-        addCtxItem('📌 Καρφίτσωμα στο Taskbar', () => pinApp(appEl.dataset.app, appEl.dataset.title));
-        if (appEl.classList.contains('icon')) {
-          addCtxItem('🗑️ Απόκρυψη από το Desktop', () => { appEl.style.display = 'none'; });
-        }
-      } else if (fileCard) {
-        const fname = fileCard.innerText.trim();
-        addCtxItem('🗑️ Διαγραφή αρχείου', () => {
-          const bc = document.getElementById('exp-breadcrumb').textContent;
-          if (bc.includes('System32') || bc.includes('Windows')) {
-            alert('⛔ Άρνηση πρόσβασης: Το "' + fname + '" είναι προστατευμένο αρχείο συστήματος!');
-          } else if (fname.includes('Σημειώσεις')) {
-            localStorage.removeItem('plum_notes');
-            document.getElementById('notepad').value = '';
-            alert('🗑️ Το περιεχόμενο του "Σημειώσεις.txt" διαγράφηκε!');
-          } else {
-            fileCard.remove();
-          }
-        });
-      } else if (winEl) {
-        addCtxItem('📌 Καρφίτσωμα στο Taskbar', () => pinApp(winEl.id, winEl.dataset.title || 'Εφαρμογή'));
-        addCtxItem('✖ Κλείσιμο', () => closeApp(winEl.id));
-      } else {
-        addCtxItem('🏪 Κατέβασμα Προγραμμάτων (PLUM Store)', () => openApp('win-store', '🏪 PLUM Store'));
-        addCtxItem('🔄 Επαναφορά κρυμμένων εικονιδίων', () => {
-          document.querySelectorAll('#desktop .icon').forEach(el => el.style.display = 'block');
-        });
-        addCtxItem('🎨 Αλλαγή Ταπετσαρίας', () => { openApp('win-settings', '⚙️ Ρυθμίσεις'); showSetTab('pers'); });
-      }
-
-      menu.style.display = 'flex';
-      menu.style.left = Math.min(e.clientX, window.innerWidth - 240) + 'px';
-      menu.style.top = Math.min(e.clientY, window.innerHeight - 160) + 'px';
-    
-      menu.style.display = 'flex';
-      menu.style.left = Math.min(e.clientX, window.innerWidth - 230) + 'px';
-      menu.style.top = Math.min(e.clientY, window.innerHeight - 140) + 'px';
-    
-    function addCtxItem(text, fn) { const d = document.createElement('div'); d.className = 'ctx-item'; d.textContent = text; d.onclick = () => { hideCtxMenu(); fn(); }; document.getElementById('ctx-menu').appendChild(d); }
+function addCtxItem(text, fn) { const d = document.createElement('div'); d.className = 'ctx-item'; d.textContent = text; d.onclick = () => { hideCtxMenu(); fn(); }; document.getElementById('ctx-menu').appendChild(d); }
     function hideCtxMenu() { document.getElementById('ctx-menu').style.display = 'none'; }
 
     function runBoot() {
@@ -640,17 +583,10 @@
     function closeStartMenu() { document.getElementById('start-menu').style.display = 'none'; }
 
     function openApp(id, title) {
-      const win = document.getElementById(id);
-      win.style.display = 'flex';
-      highestZ++;
-      win.style.zIndex = highestZ;
+      const win = document.getElementById(id); win.style.display = 'flex'; highestZ++; win.style.zIndex = highestZ;
       if (!pinnedApps.some(a => a.id === id) && !document.getElementById('tab-' + id)) {
-        const btn = document.createElement('button');
-        btn.className = 'task-tab';
-        btn.id = 'tab-' + id;
-        btn.textContent = title;
-        btn.onclick = () => openApp(id, title);
-        document.getElementById('task-apps').appendChild(btn);
+        const btn = document.createElement('button'); btn.className = 'task-tab'; btn.id = 'tab-' + id; btn.textContent = title;
+        btn.onclick = () => openApp(id, title); document.getElementById('task-apps').appendChild(btn);
       }
     }
 
@@ -660,83 +596,122 @@
 
     function dragWindow(e, id) {
       if (e.target.tagName === 'BUTTON') return;
-      const win = document.getElementById(id);
-      if (win.classList.contains('maximized')) return;
-      highestZ++;
-      win.style.zIndex = highestZ;
-      let shiftX = e.clientX - win.getBoundingClientRect().left;
-      let shiftY = e.clientY - win.getBoundingClientRect().top;
+      const win = document.getElementById(id); if (win.classList.contains('maximized')) return;
+      highestZ++; win.style.zIndex = highestZ;
+      let shiftX = e.clientX - win.getBoundingClientRect().left, shiftY = e.clientY - win.getBoundingClientRect().top;
       function onMouseMove(ev) { win.style.left = ev.pageX - shiftX + 'px'; win.style.top = ev.pageY - shiftY + 'px'; }
       document.addEventListener('mousemove', onMouseMove);
       document.onmouseup = () => { document.removeEventListener('mousemove', onMouseMove); document.onmouseup = null; };
     }
+function addCtxItem(text, fn) {
+      const d = document.createElement('div');
+      d.className = 'ctx-item';
+      d.textContent = text;
+      d.onclick = () => { hideCtxMenu(); fn(); };
+      document.getElementById('ctx-menu').appendChild(d);
+    }
 
+    function hideCtxMenu() { document.getElementById('ctx-menu').style.display = 'none'; }
+
+    function runBoot() {
+      const bs = document.getElementById('boot-screen'), bt = document.getElementById('boot-text');
+      bs.style.display = 'flex'; bs.style.opacity = '1'; bt.textContent = 'Εκκίνηση ' + getFullVersion() + '...';
+      setTimeout(() => { bs.style.opacity = '0'; setTimeout(() => { bs.style.display = 'none'; }, 500); }, 2000);
+    }
+
+    function restartOS() {
+      closeStartMenu(); const ps = document.getElementById('power-screen');
+      document.getElementById('power-logo').style.display = 'flex'; document.getElementById('power-spin').style.display = 'block';
+      document.getElementById('wake-btn').style.display = 'none'; document.getElementById('power-text').textContent = 'Επανεκκίνηση του ' + getFullVersion() + '...';
+      ps.style.display = 'flex'; setTimeout(() => { ps.style.display = 'none'; runBoot(); }, 1800);
+    }
+
+    function shutdownOS() {
+      closeStartMenu(); const ps = document.getElementById('power-screen');
+      document.getElementById('power-logo').style.display = 'flex'; document.getElementById('power-spin').style.display = 'block';
+      document.getElementById('wake-btn').style.display = 'none'; document.getElementById('power-text').textContent = 'Τερματισμός λειτουργίας...';
+      ps.style.display = 'flex';
+      setTimeout(() => { document.getElementById('power-logo').style.display = 'none'; document.getElementById('power-spin').style.display = 'none'; document.getElementById('power-text').textContent = 'Ο υπολογιστής απενεργοποιήθηκε.'; document.getElementById('wake-btn').style.display = 'block'; }, 1800);
+    }
+
+    function powerOnOS() { document.getElementById('power-screen').style.display = 'none'; runBoot(); }
+    function toggleStartMenu() { const m = document.getElementById('start-menu'); m.style.display = m.style.display === 'flex' ? 'none' : 'flex'; }
+    function closeStartMenu() { document.getElementById('start-menu').style.display = 'none'; }
+
+    function openApp(id, title) {
+      const win = document.getElementById(id); win.style.display = 'flex'; highestZ++; win.style.zIndex = highestZ;
+      if (!pinnedApps.some(a => a.id === id) && !document.getElementById('tab-' + id)) {
+        const btn = document.createElement('button'); btn.className = 'task-tab'; btn.id = 'tab-' + id; btn.textContent = title;
+        btn.onclick = () => openApp(id, title); document.getElementById('task-apps').appendChild(btn);
+      }
+    }
+
+    function minApp(id) { document.getElementById(id).style.display = 'none'; }
+    function maxApp(id) { const win = document.getElementById(id); win.classList.toggle('maximized'); highestZ++; win.style.zIndex = highestZ; }
+    function closeApp(id) { document.getElementById(id).style.display = 'none'; const tab = document.getElementById('tab-' + id); if (tab) tab.remove(); }
+
+    function dragWindow(e, id) {
+      if (e.target.tagName === 'BUTTON') return;
+      const win = document.getElementById(id); if (win.classList.contains('maximized')) return;
+      highestZ++; win.style.zIndex = highestZ;
+      let shiftX = e.clientX - win.getBoundingClientRect().left, shiftY = e.clientY - win.getBoundingClientRect().top;
+      function onMouseMove(ev) { win.style.left = ev.pageX - shiftX + 'px'; win.style.top = ev.pageY - shiftY + 'px'; }
+      document.addEventListener('mousemove', onMouseMove);
+      document.onmouseup = () => { document.removeEventListener('mousemove', onMouseMove); document.onmouseup = null; };
+    }
     function openPath(path) {
-      const view = document.getElementById('exp-dynamic-view');
-      const bc = document.getElementById('exp-breadcrumb');
+      const view = document.getElementById('exp-dynamic-view'), bc = document.getElementById('exp-breadcrumb');
       view.textContent = '';
-
       if (path === 'root') {
         bc.textContent = '🖥️ Αυτός ο Υπολογιστής';
         view.innerHTML = '<h4>Συσκευές και μονάδες δίσκου (2) — Κάνε κλικ για άνοιγμα</h4><br>' +
-          '<div class="drive-card" style="cursor:pointer;" onclick="openPath(\'c_drive\')"><span style="font-size:36px;">🗄️</span><div style="flex:1;"><strong>Τοπικός Δίσκος (C:) — ' + getFullVersion() + '</strong><p style="font-size:12px;color:#555;">85.5 GB ελεύθερα από 128 GB (Κλικ για άνοιγμα)</p><div class="bar-bg"><div class="bar-fill" style="width:34%"></div></div></div></div>' +
-          '<div class="drive-card" style="cursor:pointer;" onclick="openPath(\'z_drive\')"><span style="font-size:36px;">🌐</span><div style="flex:1;"><strong>PLUM AI Cloud Storage (Z:)</strong><p style="font-size:12px;color:#555;">Συνδεδεμένο στο OpenRouter Cloud (Κλικ για άνοιγμα)</p><div class="bar-bg"><div class="bar-fill" style="width:15%"></div></div></div></div>';
+          '<div class="drive-card" style="cursor:pointer;" onclick="openPath(\'c_drive\')"><span style="font-size:36px;">🗄️</span><div style="flex:1;"><strong>Τοπικός Δίσκος (C:) — ' + getFullVersion() + '</strong><p style="font-size:12px;color:#555;">85.5 GB ελεύθερα από 128 GB</p><div class="bar-bg"><div class="bar-fill" style="width:34%"></div></div></div></div>' +
+          '<div class="drive-card" style="cursor:pointer;" onclick="openPath(\'z_drive\')"><span style="font-size:36px;">🌐</span><div style="flex:1;"><strong>PLUM AI Cloud Storage (Z:)</strong><p style="font-size:12px;color:#555;">Συνδεδεμένο στο OpenRouter Cloud</p><div class="bar-bg"><div class="bar-fill" style="width:15%"></div></div></div></div>';
       } else if (path === 'c_drive') {
         bc.textContent = '🖥️ Αυτός ο Υπολογιστής > 🗄️ Τοπικός Δίσκος (C:)';
         view.innerHTML = '<h4>🗄️ Τοπικός Δίσκος (C:)</h4><div class="folder-grid">' +
           '<div class="folder-card" onclick="openPath(\'windows\')"><span style="font-size:34px;">🪟</span><p style="font-size:12px;margin-top:5px;">Windows</p></div>' +
           '<div class="folder-card" onclick="openPath(\'apps\')"><span style="font-size:34px;">📦</span><p style="font-size:12px;margin-top:5px;">Program Files</p></div>' +
           '<div class="folder-card" onclick="openPath(\'users\')"><span style="font-size:34px;">👤</span><p style="font-size:12px;margin-top:5px;">Users (Aggelos)</p></div>' +
-          '<div class="folder-card" onclick="alert(\'bootmgr.efi — Αρχείο εκκίνησης PLUM OS (Προστατευμένο)\')"><span style="font-size:34px;">📄</span><p style="font-size:12px;margin-top:5px;">bootmgr.efi</p></div>' +
-          '</div>';
+          '<div class="folder-card" onclick="alert(\'bootmgr.efi — Αρχείο εκκίνησης PLUM OS\')"><span style="font-size:34px;">📄</span><p style="font-size:12px;margin-top:5px;">bootmgr.efi</p></div></div>';
       } else if (path === 'windows') {
         bc.textContent = '🖥️ Αυτός ο Υπολογιστής > 🗄️ (C:) > 🪟 Windows';
         view.innerHTML = '<h4>🪟 C:\\Windows</h4><div class="folder-grid">' +
           '<div class="folder-card" onclick="openPath(\'system32\')"><span style="font-size:34px;">⚙️</span><p style="font-size:12px;margin-top:5px;"><strong>System32</strong></p></div>' +
-          '<div class="folder-card" onclick="alert(\'Φάκελος γραμματοσειρών συστήματος (142 γραμματοσειρές)\')"><span style="font-size:34px;">🔤</span><p style="font-size:12px;margin-top:5px;">Fonts</p></div>' +
-          '<div class="folder-card" onclick="alert(\'Θέματα και ταπετσαρίες PLUM OS\')"><span style="font-size:34px;">🎨</span><p style="font-size:12px;margin-top:5px;">Resources</p></div>' +
-          '<div class="folder-card" onclick="openApp(\'win-pc\',\'🖥️ Αυτός ο Υπολογιστής\')"><span style="font-size:34px;">🗂️</span><p style="font-size:12px;margin-top:5px;">explorer.exe</p></div>' +
-          '</div>';
+          '<div class="folder-card" onclick="alert(\'Φάκελος γραμματοσειρών συστήματος\')"><span style="font-size:34px;">🔤</span><p style="font-size:12px;margin-top:5px;">Fonts</p></div>' +
+          '<div class="folder-card" onclick="alert(\'Θέματα PLUM OS\')"><span style="font-size:34px;">🎨</span><p style="font-size:12px;margin-top:5px;">Resources</p></div></div>';
       } else if (path === 'system32') {
         bc.textContent = '🖥️ Αυτός ο Υπολογιστής > 🗄️ (C:) > 🪟 Windows > ⚙️ System32';
         view.innerHTML = '<div style="background:#fff3cd;color:#856404;padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:10px;">⚠️ <strong>C:\\Windows\\System32</strong> — Κρίσιμα αρχεία πυρήνα PLUM OS.</div><div class="folder-grid">' +
-          '<div class="folder-card" onclick="alert(\'ntoskrnl.exe — Πυρήνας Λειτουργικού Συστήματος ' + getFullVersion() + '\')"><span style="font-size:30px;">🧠</span><p style="font-size:11px;margin-top:5px;">ntoskrnl.exe</p></div>' +
-          '<div class="folder-card" onclick="alert(\'kernel32.dll — Βιβλιοθήκη διαχείρισης μνήμης & παραθύρων\')"><span style="font-size:30px;">🧩</span><p style="font-size:11px;margin-top:5px;">kernel32.dll</p></div>' +
-          '<div class="folder-card" onclick="alert(\'plum_ai_engine.sys — Οδηγός σύνδεσης OpenRouter AI\')"><span style="font-size:30px;">🤖</span><p style="font-size:11px;margin-top:5px;">plum_ai.sys</p></div>' +
+          '<div class="folder-card" onclick="alert(\'ntoskrnl.exe — Πυρήνας ' + getFullVersion() + '\')"><span style="font-size:30px;">🧠</span><p style="font-size:11px;margin-top:5px;">ntoskrnl.exe</p></div>' +
+          '<div class="folder-card" onclick="alert(\'kernel32.dll — Διαχείριση μνήμης\')"><span style="font-size:30px;">🧩</span><p style="font-size:11px;margin-top:5px;">kernel32.dll</p></div>' +
           '<div class="folder-card" onclick="openApp(\'win-term\',\'⬛ Terminal\')"><span style="font-size:30px;">⬛</span><p style="font-size:11px;margin-top:5px;">cmd.exe</p></div>' +
-          '<div class="folder-card" onclick="openApp(\'win-cp\',\'🎛️ Πίνακας Ελέγχου\')"><span style="font-size:30px;">🎛️</span><p style="font-size:11px;margin-top:5px;">control.exe</p></div>' +
-          '<div class="folder-card" onclick="openApp(\'win-calc\',\'🧮 Αριθμομηχανή\')"><span style="font-size:30px;">🧮</span><p style="font-size:11px;margin-top:5px;">calc.exe</p></div>' +
-          '</div>';
+          '<div class="folder-card" onclick="openApp(\'win-cp\',\'🎛️ Πίνακας Ελέγχου\')"><span style="font-size:30px;">🎛️</span><p style="font-size:11px;margin-top:5px;">control.exe</p></div></div>';
       } else if (path === 'users') {
         bc.textContent = '🖥️ Αυτός ο Υπολογιστής > 🗄️ (C:) > 👤 Users > Aggelos';
         view.innerHTML = '<h4>👤 C:\\Users\\Aggelos</h4><div class="folder-grid">' +
           '<div class="folder-card" onclick="openPath(\'docs\')"><span style="font-size:34px;">📑</span><p style="font-size:12px;margin-top:5px;">Έγγραφα</p></div>' +
-          '<div class="folder-card" onclick="openApp(\'win-store\',\'🏪 PLUM Store\')"><span style="font-size:34px;">⬇️</span><p style="font-size:12px;margin-top:5px;">Λήψεις</p></div>' +
-          '<div class="folder-card" onclick="openApp(\'win-media\',\'🎬 Πολυμέσα\')"><span style="font-size:34px;">🎞️</span><p style="font-size:12px;margin-top:5px;">Πολυμέσα</p></div>' +
-          '</div>';
+          '<div class="folder-card" onclick="openApp(\'win-store\',\'🏪 PLUM Store\')"><span style="font-size:34px;">⬇️</span><p style="font-size:12px;margin-top:5px;">Λήψεις</p></div></div>';
       } else if (path === 'z_drive') {
         bc.textContent = '🖥️ Αυτός ο Υπολογιστής > 🌐 PLUM AI Cloud Storage (Z:)';
         view.innerHTML = '<h4>🌐 PLUM AI Cloud Storage (Z:)</h4><div class="folder-grid">' +
-          '<div class="folder-card" onclick="openApp(\'win-plum\',\'🤖 PLUM AI\')"><span style="font-size:32px;">🤖</span><p style="font-size:12px;margin-top:5px;">PLUM_AI.app</p></div>' +
-          '<div class="folder-card" onclick="alert(\'openrouter_api.cfg — Κατάσταση: Συνδεδεμένο (200 OK)\')"><span style="font-size:32px;">🔑</span><p style="font-size:12px;margin-top:5px;">openrouter.cfg</p></div>' +
-          '</div>';
+          '<div class="folder-card" onclick="openApp(\'win-plum\',\'🤖 PLUM AI\')"><span style="font-size:32px;">🤖</span><p style="font-size:12px;margin-top:5px;">PLUM_AI.app</p></div></div>';
       } else if (path === 'apps') {
         bc.textContent = '🖥️ Αυτός ο Υπολογιστής > 🗄️ (C:) > 📦 Program Files';
-        view.innerHTML = '<h4>📦 C:\\Program Files (Εγκατεστημένα)</h4><div class="folder-grid" id="installed-grid"></div>';
+        view.innerHTML = '<h4>📦 C:\\Program Files</h4><div class="folder-grid" id="installed-grid"></div>';
         renderInstalledApps();
       } else if (path === 'docs') {
         bc.textContent = '🖥️ Αυτός ο Υπολογιστής > 👤 Aggelos > 📑 Έγγραφα';
         view.innerHTML = '<h4>📑 Έγγραφα</h4><div class="folder-grid"><div class="folder-card" onclick="openApp(\'win-notes\',\'📝 Σημειώσεις\')"><span style="font-size:32px;">🗒️</span><p style="font-size:12px;margin-top:5px;">Σημειώσεις.txt</p></div></div>';
       }
     }
-    openPath('root');
     function showSetTab(tab) { ['update', 'pers', 'sys', 'about'].forEach(t => document.getElementById('set-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
     function setIconSize(sz) { document.querySelectorAll('#desktop .icon span').forEach(el => el.style.fontSize = sz); }
     function loadMedia(e) { const file = e.target.files[0]; if (file) { document.getElementById('media-player').src = URL.createObjectURL(file); document.getElementById('media-player').play(); } }
 
     function runCmd() {
       const inp = document.getElementById('term-input'), out = document.getElementById('term-out'), cmd = inp.value.trim().toLowerCase();
-      out.textContent += '\nplum@os:~\$ ' + inp.value + '\n'; inp.value = '';
+      out.textContent += '\nplum@os:~$ ' + inp.value + '\n'; inp.value = '';
       if (cmd === 'help') out.textContent += 'Εντολές: help, ver, update, store, clear, reboot, shutdown\n';
       else if (cmd === 'ver') out.textContent += getFullVersion() + '\n';
       else if (cmd === 'update') checkUpdates(true);
@@ -758,10 +733,7 @@
 
     if (localStorage.getItem('plum_wp')) document.getElementById('desktop').style.background = localStorage.getItem('plum_wp');
     if (localStorage.getItem('plum_notes')) document.getElementById('notepad').value = localStorage.getItem('plum_notes');
-    applyVersionUI();
-    renderStore();
-    renderInstalledApps();
-    renderPins();
+    applyVersionUI(); renderStore(); renderInstalledApps(); renderPins(); openPath('root');
     if (updDays > 0 && (Date.now() - lastUpdTime >= updDays * 24 * 60 * 60 * 1000)) { checkUpdates(false); } else { runBoot(); }
     setInterval(() => { const now = new Date(); document.getElementById('clock').textContent = now.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' }) + ' | ' + now.toLocaleDateString('el-GR'); }, 1000);
   </script>
