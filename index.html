@@ -544,8 +544,7 @@
       menu.style.top = Math.min(e.clientY, window.innerHeight - 160) + 'px';
     }
 
-      if (pinEl) {
-        addCtxItem('❌ Ξεκαρφίτσωμα από το Taskbar', () => unpinApp(pinEl.dataset.pinId));
+      if (pinEl) {        addCtxItem('❌ Ξεκαρφίτσωμα από το Taskbar', () => unpinApp(pinEl.dataset.pinId));
       } else if (customEl) {
         const cid = customEl.dataset.customId;
         const cname = customEl.dataset.customName;
