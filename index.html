@@ -428,22 +428,22 @@
     function renderInstalledApps() {
       document.querySelectorAll('.custom-desktop-icon').forEach(e => e.remove());
       const desk = document.getElementById('desktop'), grid = document.getElementById('installed-grid');
-      grid.textContent = '';
+      if (grid) grid.textContent = '';
       installedApps.forEach(app => {
         const dIcon = document.createElement('div'); dIcon.className = 'icon custom-desktop-icon';
         const sp = document.createElement('span'); sp.textContent = app.icon;
         const p = document.createElement('p'); p.textContent = app.name;
         dIcon.appendChild(sp); dIcon.appendChild(p); dIcon.onclick = () => launchWebApp(app);
         desk.appendChild(dIcon);
-
+if (grid){
         const fCard = document.createElement('div'); fCard.className = 'folder-card';
         const fSp = document.createElement('span'); fSp.style.fontSize = '30px'; fSp.textContent = app.icon;
         const fP = document.createElement('p'); fP.style.fontSize = '12px'; fP.style.marginTop = '5px'; fP.textContent = app.name;
         fCard.appendChild(fSp); fCard.appendChild(fP); fCard.onclick = () => launchWebApp(app);
-        grid.appendChild(fCard);
+        grid.appendChild(fCard);}
       });
     }
-
+  
     function launchWebApp(app) {
       openApp('win-browser', '🌐 Browser');
       document.getElementById('browser-title').textContent = app.icon + ' ' + app.name;
