@@ -424,26 +424,43 @@
       renderInstalledApps();
       alert('Το πρόγραμμα "' + name + '" εγκαταστάθηκε!');
     }
-
     function renderInstalledApps() {
       document.querySelectorAll('.custom-desktop-icon').forEach(e => e.remove());
-      const desk = document.getElementById('desktop'), grid = document.getElementById('installed-grid');
+      const desk = document.getElementById('desktop');
+      const grid = document.getElementById('installed-grid');
       if (grid) grid.textContent = '';
       installedApps.forEach(app => {
-        const dIcon = document.createElement('div'); dIcon.className = 'icon custom-desktop-icon';
+        const dIcon = document.createElement('div');
+        dIcon.className = 'icon custom-desktop-icon';
+        dIcon.dataset.customId = app.id;
+        dIcon.dataset.customName = app.name;
         const sp = document.createElement('span'); sp.textContent = app.icon;
         const p = document.createElement('p'); p.textContent = app.name;
-        dIcon.appendChild(sp); dIcon.appendChild(p); dIcon.onclick = () => launchWebApp(app);
+        dIcon.appendChild(sp); dIcon.appendChild(p);
+        dIcon.onclick = () => launchWebApp(app);
         desk.appendChild(dIcon);
-if (grid){
-        const fCard = document.createElement('div'); fCard.className = 'folder-card';
-        const fSp = document.createElement('span'); fSp.style.fontSize = '30px'; fSp.textContent = app.icon;
-        const fP = document.createElement('p'); fP.style.fontSize = '12px'; fP.style.marginTop = '5px'; fP.textContent = app.name;
-        fCard.appendChild(fSp); fCard.appendChild(fP); fCard.onclick = () => launchWebApp(app);
-        grid.appendChild(fCard);}
+
+        if (grid) {
+          const fCard = document.createElement('div');
+          fCard.className = 'folder-card';
+          fCard.dataset.customId = app.id;
+          fCard.dataset.customName = app.name;
+          const fSp = document.createElement('span'); fSp.style.fontSize = '30px'; fSp.textContent = app.icon;
+          const fP = document.createElement('p'); fP.style.fontSize = '12px'; fP.style.marginTop = '5px'; fP.textContent = app.name;
+          fCard.appendChild(fSp); fCard.appendChild(fP);
+          fCard.onclick = () => launchWebApp(app);
+          grid.appendChild(fCard);
+        }
       });
     }
-  
+
+    function deleteCustomApp(id, name) {
+      installedApps = installedApps.filter(a => a.id !== id);
+      localStorage.setItem('plum_installed', JSON.stringify(installedApps));
+      renderInstalledApps();
+      renderStore();
+      alert('Η εφαρμογή "' + name + '" διαγράφηκε!');
+    }
     function launchWebApp(app) {
       openApp('win-browser', '🌐 Browser');
       document.getElementById('browser-title').textContent = app.icon + ' ' + app.name;
@@ -470,24 +487,66 @@ if (grid){
 
     function unpinApp(id) { pinnedApps = pinnedApps.filter(a => a.id !== id); renderPins(); }
     function resetPins() { pinnedApps = [{ id: 'win-plum', title: '🤖 PLUM AI' }, { id: 'win-browser', title: '🌐 Browser' }]; renderPins(); }
-
     function handleRightClick(e) {
       e.preventDefault();
-      const menu = document.getElementById('ctx-menu'); menu.textContent = '';
-      const pinEl = e.target.closest('.pinned-btn'), appEl = e.target.closest('[data-app]'), winEl = e.target.closest('.window');
-      if (pinEl) addCtxItem('❌ Ξεκαρφίτσωμα', () => unpinApp(pinEl.dataset.pinId));
-      else if (appEl) { addCtxItem('▶️ Άνοιγμα', () => openApp(appEl.dataset.app, appEl.dataset.title)); addCtxItem('📌 Καρφίτσωμα στο Taskbar', () => pinApp(appEl.dataset.app, appEl.dataset.title)); }
-      else if (winEl) { addCtxItem('📌 Καρφίτσωμα στο Taskbar', () => pinApp(winEl.id, winEl.dataset.title || 'Εφαρμογή')); addCtxItem('✖ Κλείσιμο', () => closeApp(winEl.id)); }
-      else {
+      const menu = document.getElementById('ctx-menu');
+      menu.textContent = '';
+
+      const pinEl = e.target.closest('.pinned-btn');
+      const customEl = e.target.closest('[data-custom-id]');
+      const appEl = e.target.closest('[data-app]');
+      const fileCard = e.target.closest('.folder-card');
+      const winEl = e.target.closest('.window');
+
+      if (pinEl) {
+        addCtxItem('❌ Ξεκαρφίτσωμα από το Taskbar', () => unpinApp(pinEl.dataset.pinId));
+      } else if (customEl) {
+        const cid = customEl.dataset.customId;
+        const cname = customEl.dataset.customName;
+        addCtxItem('▶️ Άνοιγμα εφαρμογής', () => {
+          const found = installedApps.find(a => a.id === cid);
+          if (found) launchWebApp(found);
+        });
+        addCtxItem('🗑️ Διαγραφή / Απεγκατάσταση', () => deleteCustomApp(cid, cname));
+      } else if (appEl) {
+        addCtxItem('▶️ Άνοιγμα', () => openApp(appEl.dataset.app, appEl.dataset.title));
+        addCtxItem('📌 Καρφίτσωμα στο Taskbar', () => pinApp(appEl.dataset.app, appEl.dataset.title));
+        if (appEl.classList.contains('icon')) {
+          addCtxItem('🗑️ Απόκρυψη από το Desktop', () => { appEl.style.display = 'none'; });
+        }
+      } else if (fileCard) {
+        const fname = fileCard.innerText.trim();
+        addCtxItem('🗑️ Διαγραφή αρχείου', () => {
+          const bc = document.getElementById('exp-breadcrumb').textContent;
+          if (bc.includes('System32') || bc.includes('Windows')) {
+            alert('⛔ Άρνηση πρόσβασης: Το "' + fname + '" είναι προστατευμένο αρχείο συστήματος!');
+          } else if (fname.includes('Σημειώσεις')) {
+            localStorage.removeItem('plum_notes');
+            document.getElementById('notepad').value = '';
+            alert('🗑️ Το περιεχόμενο του "Σημειώσεις.txt" διαγράφηκε!');
+          } else {
+            fileCard.remove();
+          }
+        });
+      } else if (winEl) {
+        addCtxItem('📌 Καρφίτσωμα στο Taskbar', () => pinApp(winEl.id, winEl.dataset.title || 'Εφαρμογή'));
+        addCtxItem('✖ Κλείσιμο', () => closeApp(winEl.id));
+      } else {
         addCtxItem('🏪 Κατέβασμα Προγραμμάτων (PLUM Store)', () => openApp('win-store', '🏪 PLUM Store'));
-        addCtxItem('🔄 Ρυθμίσεις PLUM Update', () => { openApp('win-settings', '⚙️ Ρυθμίσεις'); showSetTab('update'); });
+        addCtxItem('🔄 Επαναφορά κρυμμένων εικονιδίων', () => {
+          document.querySelectorAll('#desktop .icon').forEach(el => el.style.display = 'block');
+        });
         addCtxItem('🎨 Αλλαγή Ταπετσαρίας', () => { openApp('win-settings', '⚙️ Ρυθμίσεις'); showSetTab('pers'); });
       }
+
+      menu.style.display = 'flex';
+      menu.style.left = Math.min(e.clientX, window.innerWidth - 240) + 'px';
+      menu.style.top = Math.min(e.clientY, window.innerHeight - 160) + 'px';
+    }
       menu.style.display = 'flex';
       menu.style.left = Math.min(e.clientX, window.innerWidth - 230) + 'px';
       menu.style.top = Math.min(e.clientY, window.innerHeight - 140) + 'px';
-    }
-
+    
     function addCtxItem(text, fn) { const d = document.createElement('div'); d.className = 'ctx-item'; d.textContent = text; d.onclick = () => { hideCtxMenu(); fn(); }; document.getElementById('ctx-menu').appendChild(d); }
     function hideCtxMenu() { document.getElementById('ctx-menu').style.display = 'none'; }
 
