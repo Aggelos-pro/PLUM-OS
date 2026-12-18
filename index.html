@@ -99,38 +99,25 @@
     <div class="icon" data-app="win-calc" data-title="🧮 Αριθμομηχανή" onclick="openApp('win-calc', '🧮 Αριθμομηχανή')"><span>🧮</span><p>Αριθμομηχανή</p></div>
     <div class="icon" data-app="win-settings" data-title="⚙️ Ρυθμίσεις" onclick="openApp('win-settings', '⚙️ Ρυθμίσεις')"><span>⚙️</span><p>Ρυθμίσεις</p></div>
   </div>
-
-  <div id="win-pc" class="window" data-title="🖥️ Αυτός ο Υπολογιστής" style="top: 35px; left: 120px; width: 650px; height: 450px; display: none;">
+  <div id="win-pc" class="window" data-title="🖥️ Αυτός ο Υπολογιστής" style="top: 35px; left: 120px; width: 680px; height: 470px; display: none;">
     <div class="title-bar" onmousedown="dragWindow(event, 'win-pc')">
       <span>🖥️ Εξερεύνηση Αρχείων — Αυτός ο Υπολογιστής</span>
       <div class="win-controls"><button onclick="minApp('win-pc')">—</button><button onclick="maxApp('win-pc')">⬜</button><button class="close-btn" onclick="closeApp('win-pc')">✖</button></div>
     </div>
+    <div class="browser-bar" style="background:#f3edf7; align-items:center;">
+      <button onclick="openPath('root')" style="padding:4px 10px;">⬆ Αρχική</button>
+      <div id="exp-breadcrumb" style="flex:1; background:white; padding:5px 10px; border-radius:6px; border:1px solid #ccc; font-size:12px; color:#333;">🖥️ Αυτός ο Υπολογιστής</div>
+    </div>
     <div class="window-content split-layout">
       <div class="sidebar">
-        <button class="side-btn" onclick="showExpTab('pc')">🖥️ Αυτός ο Υπολογιστής</button>
-        <button class="side-btn" onclick="showExpTab('apps')">📦 Εγκατεστημένα</button>
-        <button class="side-btn" onclick="showExpTab('docs')">📑 Έγγραφα</button>
-        <button class="side-btn" onclick="showExpTab('media')">🎞️ Πολυμέσα</button>
+        <button class="side-btn" onclick="openPath('root')">🖥️ Αυτός ο Υπολογιστής</button>
+        <button class="side-btn" onclick="openPath('c_drive')">🗄️ Τοπικός Δίσκος (C:)</button>
+        <button class="side-btn" onclick="openPath('system32')">⚙️ System32</button>
+        <button class="side-btn" onclick="openPath('z_drive')">🌐 PLUM Cloud (Z:)</button>
+        <button class="side-btn" onclick="openPath('apps')">📦 Program Files</button>
+        <button class="side-btn" onclick="openPath('docs')">📑 Έγγραφα</button>
       </div>
-      <div class="main-area">
-        <div id="exp-tab-pc">
-          <h4>Συσκευές & Μονάδες Δίσκου (2)</h4><br>
-          <div class="drive-card"><span style="font-size:34px;">🗄️</span><div style="flex:1;"><strong class="os-ver-text">Τοπικός Δίσκος (C:) — PLUM OS 5.0 Pro</strong><p style="font-size:12px;color:#555;">85.5 GB ελεύθερα από 128 GB</p><div class="bar-bg"><div class="bar-fill" style="width:34%"></div></div></div></div>
-          <div class="drive-card"><span style="font-size:34px;">🌐</span><div style="flex:1;"><strong>PLUM AI Cloud Storage (Z:)</strong><p style="font-size:12px;color:#555;">Συνδεδεμένο στο OpenRouter Cloud</p><div class="bar-bg"><div class="bar-fill" style="width:15%"></div></div></div></div>
-        </div>
-        <div id="exp-tab-apps" style="display:none;">
-          <h4>📦 Εγκατεστημένα Προγράμματα</h4>
-          <div class="folder-grid" id="installed-grid"></div>
-        </div>
-        <div id="exp-tab-docs" style="display:none;">
-          <h4>📑 Έγγραφα</h4>
-          <div class="folder-grid"><div class="folder-card" onclick="openApp('win-notes','📝 Σημειώσεις')"><span style="font-size:32px;">🗒️</span><p style="font-size:12px;margin-top:5px;">Σημειώσεις.txt</p></div></div>
-        </div>
-        <div id="exp-tab-media" style="display:none;">
-          <h4>🎞️ Πολυμέσα</h4>
-          <div class="folder-grid"><div class="folder-card" onclick="openApp('win-media','🎬 Πολυμέσα')"><span style="font-size:32px;">📀</span><p style="font-size:12px;margin-top:5px;">PLUM Media.exe</p></div></div>
-        </div>
-      </div>
+      <div class="main-area" id="exp-dynamic-view"></div>
     </div>
   </div>
   <div id="win-store" class="window" data-title="🏪 PLUM Store" style="top: 40px; left: 140px; width: 620px; height: 460px; display: none;">
@@ -561,7 +548,65 @@
       document.onmouseup = () => { document.removeEventListener('mousemove', onMouseMove); document.onmouseup = null; };
     }
 
-    function showExpTab(tab) { ['pc', 'apps', 'docs', 'media'].forEach(t => document.getElementById('exp-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
+    function openPath(path) {
+      const view = document.getElementById('exp-dynamic-view');
+      const bc = document.getElementById('exp-breadcrumb');
+      view.textContent = '';
+
+      if (path === 'root') {
+        bc.textContent = '🖥️ Αυτός ο Υπολογιστής';
+        view.innerHTML = '<h4>Συσκευές και μονάδες δίσκου (2) — Κάνε κλικ για άνοιγμα</h4><br>' +
+          '<div class="drive-card" style="cursor:pointer;" onclick="openPath(\'c_drive\')"><span style="font-size:36px;">🗄️</span><div style="flex:1;"><strong>Τοπικός Δίσκος (C:) — ' + getFullVersion() + '</strong><p style="font-size:12px;color:#555;">85.5 GB ελεύθερα από 128 GB (Κλικ για άνοιγμα)</p><div class="bar-bg"><div class="bar-fill" style="width:34%"></div></div></div></div>' +
+          '<div class="drive-card" style="cursor:pointer;" onclick="openPath(\'z_drive\')"><span style="font-size:36px;">🌐</span><div style="flex:1;"><strong>PLUM AI Cloud Storage (Z:)</strong><p style="font-size:12px;color:#555;">Συνδεδεμένο στο OpenRouter Cloud (Κλικ για άνοιγμα)</p><div class="bar-bg"><div class="bar-fill" style="width:15%"></div></div></div></div>';
+      } else if (path === 'c_drive') {
+        bc.textContent = '🖥️ Αυτός ο Υπολογιστής > 🗄️ Τοπικός Δίσκος (C:)';
+        view.innerHTML = '<h4>🗄️ Τοπικός Δίσκος (C:)</h4><div class="folder-grid">' +
+          '<div class="folder-card" onclick="openPath(\'windows\')"><span style="font-size:34px;">🪟</span><p style="font-size:12px;margin-top:5px;">Windows</p></div>' +
+          '<div class="folder-card" onclick="openPath(\'apps\')"><span style="font-size:34px;">📦</span><p style="font-size:12px;margin-top:5px;">Program Files</p></div>' +
+          '<div class="folder-card" onclick="openPath(\'users\')"><span style="font-size:34px;">👤</span><p style="font-size:12px;margin-top:5px;">Users (Aggelos)</p></div>' +
+          '<div class="folder-card" onclick="alert(\'bootmgr.efi — Αρχείο εκκίνησης PLUM OS (Προστατευμένο)\')"><span style="font-size:34px;">📄</span><p style="font-size:12px;margin-top:5px;">bootmgr.efi</p></div>' +
+          '</div>';
+      } else if (path === 'windows') {
+        bc.textContent = '🖥️ Αυτός ο Υπολογιστής > 🗄️ (C:) > 🪟 Windows';
+        view.innerHTML = '<h4>🪟 C:\\Windows</h4><div class="folder-grid">' +
+          '<div class="folder-card" onclick="openPath(\'system32\')"><span style="font-size:34px;">⚙️</span><p style="font-size:12px;margin-top:5px;"><strong>System32</strong></p></div>' +
+          '<div class="folder-card" onclick="alert(\'Φάκελος γραμματοσειρών συστήματος (142 γραμματοσειρές)\')"><span style="font-size:34px;">🔤</span><p style="font-size:12px;margin-top:5px;">Fonts</p></div>' +
+          '<div class="folder-card" onclick="alert(\'Θέματα και ταπετσαρίες PLUM OS\')"><span style="font-size:34px;">🎨</span><p style="font-size:12px;margin-top:5px;">Resources</p></div>' +
+          '<div class="folder-card" onclick="openApp(\'win-pc\',\'🖥️ Αυτός ο Υπολογιστής\')"><span style="font-size:34px;">🗂️</span><p style="font-size:12px;margin-top:5px;">explorer.exe</p></div>' +
+          '</div>';
+      } else if (path === 'system32') {
+        bc.textContent = '🖥️ Αυτός ο Υπολογιστής > 🗄️ (C:) > 🪟 Windows > ⚙️ System32';
+        view.innerHTML = '<div style="background:#fff3cd;color:#856404;padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:10px;">⚠️ <strong>C:\\Windows\\System32</strong> — Κρίσιμα αρχεία πυρήνα PLUM OS.</div><div class="folder-grid">' +
+          '<div class="folder-card" onclick="alert(\'ntoskrnl.exe — Πυρήνας Λειτουργικού Συστήματος ' + getFullVersion() + '\')"><span style="font-size:30px;">🧠</span><p style="font-size:11px;margin-top:5px;">ntoskrnl.exe</p></div>' +
+          '<div class="folder-card" onclick="alert(\'kernel32.dll — Βιβλιοθήκη διαχείρισης μνήμης & παραθύρων\')"><span style="font-size:30px;">🧩</span><p style="font-size:11px;margin-top:5px;">kernel32.dll</p></div>' +
+          '<div class="folder-card" onclick="alert(\'plum_ai_engine.sys — Οδηγός σύνδεσης OpenRouter AI\')"><span style="font-size:30px;">🤖</span><p style="font-size:11px;margin-top:5px;">plum_ai.sys</p></div>' +
+          '<div class="folder-card" onclick="openApp(\'win-term\',\'⬛ Terminal\')"><span style="font-size:30px;">⬛</span><p style="font-size:11px;margin-top:5px;">cmd.exe</p></div>' +
+          '<div class="folder-card" onclick="openApp(\'win-cp\',\'🎛️ Πίνακας Ελέγχου\')"><span style="font-size:30px;">🎛️</span><p style="font-size:11px;margin-top:5px;">control.exe</p></div>' +
+          '<div class="folder-card" onclick="openApp(\'win-calc\',\'🧮 Αριθμομηχανή\')"><span style="font-size:30px;">🧮</span><p style="font-size:11px;margin-top:5px;">calc.exe</p></div>' +
+          '</div>';
+      } else if (path === 'users') {
+        bc.textContent = '🖥️ Αυτός ο Υπολογιστής > 🗄️ (C:) > 👤 Users > Aggelos';
+        view.innerHTML = '<h4>👤 C:\\Users\\Aggelos</h4><div class="folder-grid">' +
+          '<div class="folder-card" onclick="openPath(\'docs\')"><span style="font-size:34px;">📑</span><p style="font-size:12px;margin-top:5px;">Έγγραφα</p></div>' +
+          '<div class="folder-card" onclick="openApp(\'win-store\',\'🏪 PLUM Store\')"><span style="font-size:34px;">⬇️</span><p style="font-size:12px;margin-top:5px;">Λήψεις</p></div>' +
+          '<div class="folder-card" onclick="openApp(\'win-media\',\'🎬 Πολυμέσα\')"><span style="font-size:34px;">🎞️</span><p style="font-size:12px;margin-top:5px;">Πολυμέσα</p></div>' +
+          '</div>';
+      } else if (path === 'z_drive') {
+        bc.textContent = '🖥️ Αυτός ο Υπολογιστής > 🌐 PLUM AI Cloud Storage (Z:)';
+        view.innerHTML = '<h4>🌐 PLUM AI Cloud Storage (Z:)</h4><div class="folder-grid">' +
+          '<div class="folder-card" onclick="openApp(\'win-plum\',\'🤖 PLUM AI\')"><span style="font-size:32px;">🤖</span><p style="font-size:12px;margin-top:5px;">PLUM_AI.app</p></div>' +
+          '<div class="folder-card" onclick="alert(\'openrouter_api.cfg — Κατάσταση: Συνδεδεμένο (200 OK)\')"><span style="font-size:32px;">🔑</span><p style="font-size:12px;margin-top:5px;">openrouter.cfg</p></div>' +
+          '</div>';
+      } else if (path === 'apps') {
+        bc.textContent = '🖥️ Αυτός ο Υπολογιστής > 🗄️ (C:) > 📦 Program Files';
+        view.innerHTML = '<h4>📦 C:\\Program Files (Εγκατεστημένα)</h4><div class="folder-grid" id="installed-grid"></div>';
+        renderInstalledApps();
+      } else if (path === 'docs') {
+        bc.textContent = '🖥️ Αυτός ο Υπολογιστής > 👤 Aggelos > 📑 Έγγραφα';
+        view.innerHTML = '<h4>📑 Έγγραφα</h4><div class="folder-grid"><div class="folder-card" onclick="openApp(\'win-notes\',\'📝 Σημειώσεις\')"><span style="font-size:32px;">🗒️</span><p style="font-size:12px;margin-top:5px;">Σημειώσεις.txt</p></div></div>';
+      }
+    }
+    openPath('root');
     function showSetTab(tab) { ['update', 'pers', 'sys', 'about'].forEach(t => document.getElementById('set-tab-' + t).style.display = t === tab ? 'block' : 'none'); }
     function setIconSize(sz) { document.querySelectorAll('#desktop .icon span').forEach(el => el.style.fontSize = sz); }
     function loadMedia(e) { const file = e.target.files[0]; if (file) { document.getElementById('media-player').src = URL.createObjectURL(file); document.getElementById('media-player').play(); } }
