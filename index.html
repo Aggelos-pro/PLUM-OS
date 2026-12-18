@@ -490,6 +490,25 @@
     function handleRightClick(e) {
       e.preventDefault();
       const menu = document.getElementById('ctx-menu');
+      menu.textContent = '';}
+
+      const pinEl = e.target.closest('.pinned-btn');
+      const customEl = e.target.closest('[data-custom-id]');
+      const appEl = e.target.closest('[data-app]');
+      const fileCard = e.target.closest('.folder-card');
+      const winEl = e.target.closest('.window');
+
+      if (pinEl) {
+        addCtxItem('❌ Ξεκαρφίτσωμα από το Taskbar', () => unpinApp(pinEl.dataset.pinId));
+      } else if (customEl) {
+        const cid = customEl.dataset.customId;
+        const cname = customEl.dataset.customName;
+        addCtxItem('▶️ Άνοιγμα εφαρμογής', () => {
+          const found = installedApps.find(a => a.id === cid);
+          if (found) launchWebApp(found);
+        });
+      e.preventDefault();
+      const menu = document.getElementById('ctx-menu');
       menu.textContent = '';
 
       const pinEl = e.target.closest('.pinned-btn');
