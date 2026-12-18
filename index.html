@@ -551,7 +551,7 @@
         addCtxItem('▶️ Άνοιγμα εφαρμογής', () => {
           const found = installedApps.find(a => a.id === cid);
           if (found) launchWebApp(found);
-        });
+        });}
       e.preventDefault();
       const menu = document.getElementById('ctx-menu');
       menu.textContent = '';
@@ -606,7 +606,7 @@
       menu.style.display = 'flex';
       menu.style.left = Math.min(e.clientX, window.innerWidth - 240) + 'px';
       menu.style.top = Math.min(e.clientY, window.innerHeight - 160) + 'px';
-    }
+    
       menu.style.display = 'flex';
       menu.style.left = Math.min(e.clientX, window.innerWidth - 230) + 'px';
       menu.style.top = Math.min(e.clientY, window.innerHeight - 140) + 'px';
