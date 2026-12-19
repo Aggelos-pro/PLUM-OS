@@ -372,6 +372,8 @@
     }
 
     const storeCatalog = [
+    { id: 'chrome', name: 'Google Chrome', icon: '🌐', desc: 'Περιηγητής ιστού Google Chrome με αναζήτηση', url: 'chrome://newtab' },
+{ id: 'tlauncher', name: 'TLauncher', icon: '🧱', desc: 'Minecraft Launcher (Εκδόσεις 1.8 – 1.21 & Play)', url: 'tlauncher://launch' },
       { id: 'app-mc', icon: '⛏️', name: 'Minecraft Classic', desc: 'Το αυθεντικό Minecraft στον browser', url: 'https://minecraft.net' },
       { id: 'app-2048', icon: '🔢', name: '2048 Puzzle', desc: 'Κλασικό παιχνίδι λογικής', url: 'https://play2048.co' },
       { id: 'app-wiki', icon: '📚', name: 'Wikipedia Reader', desc: 'Εγκυκλοπαίδεια online', url: 'https://wikipedia.org' },
@@ -462,7 +464,46 @@
       alert('Η εφαρμογή "' + name + '" διαγράφηκε!');
     }
     function launchWebApp(app) {
-      openApp('win-browser', '🌐 Browser');
+      if (app.id === 'chrome') {
+        openApp('win-browser', '🌐 Google Chrome');
+        document.getElementById('url-input').value = 'https://google.com';
+        document.getElementById('browser-frame').src = 'https://google.com';
+        return;
+      }
+      if (app.id === 'tlauncher') {
+        const winId = 'win-tlauncher';
+        if (!document.getElementById(winId)) {
+          const w = document.createElement('div');
+          w.id = winId; w.className = 'window'; w.dataset.title = '🧱 TLauncher';
+          w.style.cssText = 'top:50px; left:140px; width:740px; height:490px; display:flex;';
+          w.innerHTML =
+            '<div class="title-bar" onmousedown="dragWindow(event, \'' + winId + '\')">' +
+              '<span>🧱 TLauncher 2.9 — PLUM OS Edition</span>' +
+              '<div class="win-controls"><button onclick="minApp(\'' + winId + '\')">—</button><button onclick="maxApp(\'' + winId + '\')">⬜</button><button class="close-btn" onclick="closeApp(\'' + winId + '\')">✖</button></div>' +
+            '</div>' +
+            '<div id="tl-body" style="flex:1; background:#1b1f23; color:white; display:flex; flex-direction:column; justify-content:space-between; padding:20px;">' +
+              '<div style="text-align:center; margin-top:20px;">' +
+                '<div style="font-size:52px;">🧱</div>' +
+                '<h2 style="color:#4ade80; margin:8px 0;">TLauncher for PLUM OS</h2>' +
+                '<p style="color:#aaa; font-size:13px;">Επίλεξε έκδοση και πάτησε Enter the Game για άμεση εκκίνηση ή κατέβασε το official .exe</p>' +
+              '</div>' +
+              '<div style="background:#262b31; padding:15px; border-radius:10px; display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap;">' +
+                '<input id="tl-user" value="Aggelos_Pro" style="padding:10px; border-radius:6px; border:none; width:160px;" placeholder="Όνομα παίκτη">' +
+                '<select id="tl-ver" style="padding:10px; border-radius:6px; border:none;">' +
+                  '<option>Release 1.21.4 (Web Edition)</option>' +
+                  '<option>Release 1.20.4 OptiFine</option>' +
+                  '<option>Classic 0.0.23a (Instant Play)</option>' +
+                '</select>' +
+                '<button onclick="document.getElementById(\'tl-body\').innerHTML=\'<iframe src=\\\'https://minecraft.net\\\' style=\\\'width:100%;height:100%;border:none;\\\'></iframe>\'" style="background:#22c55e; color:white; border:none; padding:10px 22px; border-radius:6px; font-weight:bold; cursor:pointer;">▶️ Enter the Game</button>' +
+                '<a href="https://tlauncher.org" target="_blank" style="background:#3b82f6; color:white; text-decoration:none; padding:10px 14px; border-radius:6px; font-size:13px;">⬇️ Official Site</a>' +
+              '</div>' +
+            '</div>';
+          document.getElementById('desktop').appendChild(w);
+        }
+        openApp(winId, '🧱 TLauncher');
+        return;
+      }
+      openApp('win-browser', app.icon + ' ' + app.name);
       document.getElementById('browser-title').textContent = app.icon + ' ' + app.name;
       document.getElementById('url-input').value = app.url;
       document.getElementById('browser-frame').src = app.url;
